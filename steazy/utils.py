@@ -1,0 +1,75 @@
+import re
+
+def normalize_recipe_fractions(recipe_dict):
+    """Recursively clean up fraction characters in the recipe dict."""
+    replacements = {
+        '\xbc': '1/4',
+        '\xbd': '1/2',
+        '\xbe': '3/4',
+        '\u2153': '1/3',
+        '\u2154': '2/3',
+        '\u215b': '1/8',
+        '\u215c': '3/8',
+        '\u215d': '5/8',
+        '\u215e': '7/8',
+    }
+    
+    def clean_text(text):
+        if not isinstance(text, str):
+            return text
+        for char, replacement in replacements.items():
+            if char in text:
+                # Add space if preceded by a digit
+                pattern = r'(\d)' + char
+                text = re.sub(pattern, r'\1 ' + replacement, text)
+                text = text.replace(char, replacement)
+        
+        # Heuristic fix for missing spaces between number and unit (e.g. "1oz" -> "1 oz")
+        units = ['oz', 'ounce', 'ml', 'cl', 'dash', 'tsp', 'tbsp', 'drop', 'lb', 'kg', 'g', 'liter', 'quart', 'pint', 'cup']
+        for unit in units:
+            pattern = r'(\d)(' + unit + r')\b'
+            text = re.sub(pattern, r'\1 \2', text, flags=re.IGNORECASE)
+            pattern_frac = r'(\d/\d)(' + unit + r')\b'
+            text = re.sub(pattern_frac, r'\1 \2', text, flags=re.IGNORECASE)
+            
+        # Standardize units: "oz.", "ounce", "ounces" -> "oz"
+        text = re.sub(r'\bounces?\b', 'oz', text, flags=re.IGNORECASE)
+        text = re.sub(r'\boz\.', 'oz', text, flags=re.IGNORECASE)
+            
+        return text
+
+    if isinstance(recipe_dict, dict):
+        return {k: normalize_recipe_fractions(v) for k, v in recipe_dict.items()}
+    elif isinstance(recipe_dict, list):
+        return [normalize_recipe_fractions(i) for i in recipe_dict]
+    else:
+        return clean_text(recipe_dict)
+
+def to_float(value):
+    """
+    Converts a quantity string (e.g. "1 1/2", "1/4") to a float.
+    Returns the float if successful, otherwise returns the original value.
+    """
+    if isinstance(value, (int, float)):
+        return float(value)
+    if not isinstance(value, str):
+        return value
+    
+    value = value.strip()
+    if not value:
+        return None
+        
+    try:
+        # Handle "1 1/2" -> 1.5
+        parts = value.split()
+        total = 0.0
+        for part in parts:
+            if '/' in part:
+                num, denom = part.split('/')
+                total += float(num) / float(denom)
+            else:
+                total += float(part)
+        return total
+    except ValueError:
+        return value # Return original string if not parseable
+

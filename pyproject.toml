@@ -1,0 +1,29 @@
+[project]
+name = "steazy"
+version = "0.1.0"
+description = "Building a bartender agent for Dad"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "click>=8.3.1",
+    "langchain>=1.0.0",
+    "langgraph>=1.0.0",
+    "langchain-community>=0.3.0",
+    "langchain-google-genai>=2.0.0",
+    "pydantic>=2.12.5",
+    "python-docx>=1.2.0",
+    "python-dotenv>=1.2.1",
+    "pyyaml>=6.0.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+]
+
+[project.scripts]
+steazy = "steazy.cli:cli"

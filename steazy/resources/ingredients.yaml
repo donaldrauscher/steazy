@@ -1,0 +1,398 @@
+version: 1.0
+
+ingredients:
+  gin:
+    aliases:
+      - Gin
+      - London Dry Gin
+      - Plymouth Gin
+      - Old Tom Gin
+    flavors:
+      - botanical
+      - herbal
+      - dry
+      - piney
+
+  vodka:
+    aliases:
+      - Vodka
+    flavors:
+      - neutral
+      - clean
+      - dry
+
+  white_rum:
+    flavors:
+      - clean
+      - lightly_sweet
+
+  aged_rum:
+    flavors:
+      - caramel
+      - vanilla
+      - molasses
+
+  bourbon:
+    aliases:
+      - Bourbon
+      - Kentucky Bourbon
+    flavors:
+      - vanilla
+      - caramel
+      - sweet
+      - oak
+
+  rye:
+    aliases:
+      - Rye
+      - Rye Whiskey
+      - Rye Whisky
+    flavors:
+      - spicy
+      - baking_spice
+      - dry
+
+  scotch:
+    aliases:
+      - Scotch
+      - Scotch Whisky
+      - Blended Scotch
+      - Single Malt Scotch
+    flavors:
+      - malty
+      - earthy
+      - smoky
+
+  irish_whiskey:
+    aliases:
+      - Irish Whiskey
+
+  mezcal:
+    aliases:
+      - Mezcal
+    flavors:
+      - smoky
+      - earthy
+      - vegetal
+
+  tequila_blanco:
+    aliases:
+      - Tequila
+      - Blanco Tequila
+      - Silver Tequila
+    flavors:
+      - vegetal
+      - peppery
+      - bright
+
+  tequila_reposado:
+    aliases:
+      - Reposado Tequila
+    flavors:
+      - vanilla
+      - oak
+      - peppery
+
+  tequila_anejo:
+    aliases:
+      - Añejo Tequila
+      - Anejo Tequila
+
+  brandy_cognac:
+    aliases:
+      - Brandy
+      - Cognac
+    flavors:
+      - fruity
+      - oak
+      - rich
+
+  dry_vermouth:
+    aliases:
+      - Dry Vermouth
+      - French Vermouth
+      - Noilly Prat
+      - Dolin Dry
+    flavors:
+      - herbal
+      - dry
+      - floral
+
+  sweet_vermouth:
+    aliases:
+      - Sweet Vermouth
+      - Rosso Vermouth
+      - Italian Vermouth
+      - Vermouth Rosso
+      - Carpano Antica
+      - Cocchi di Torino
+    flavors:
+      - sweet
+      - herbal
+      - caramel
+
+  bianco_vermouth:
+    aliases:
+      - Bianco Vermouth
+      - Blanc Vermouth
+      - Dolin Blanc
+    flavors:
+      - floral
+      - lightly_sweet
+      - herbal
+
+  lillet:
+    aliases:
+      - Lillet Blanc
+      - Lillet
+
+  aromatized_wine_bitter:
+    aliases:
+      - Cocchi Americano
+      - Kina Lillet
+    flavors:
+      - bitter
+      - herbal
+      - quinine
+
+  orange_aperitivo:
+    aliases:
+      - Campari
+      - Aperol
+      - Select
+      - Cappelletti
+      - Gran Classico
+    flavors:
+      - bitter
+      - orange
+      - aperitivo
+      - herbal
+
+  amaro_light:
+    aliases:
+      - Amaro Nonino
+      - Montenegro
+      - Amaro Lucano
+      - Amaro Meletti
+    flavors:
+      - bitter
+      - herbal
+      - citrus
+      - orange
+
+  amaro_dark:
+    aliases:
+      - Averna
+      - Ramazzotti
+      - Cynar
+      - Braulio
+    flavors:
+      - bitter
+      - herbal
+      - caramel
+      - earthy
+
+  amaro_alpine:
+    aliases:
+      - Fernet
+      - Fernet-Branca
+      - Branca Menta
+      - Genepy
+    flavors:
+      - bitter
+      - herbal
+      - piney
+      - minty
+
+  citrus_lemon:
+    aliases:
+      - Lemon Juice
+      - Fresh Lemon Juice
+      - Lemon
+    flavors:
+      - sour
+      - citrus
+      - lemon
+      - bright
+
+  citrus_lime:
+    aliases:
+      - Lime Juice
+      - Fresh Lime Juice
+      - Lime
+    flavors:
+      - sour
+      - citrus
+      - lime
+      - bright
+
+  citrus_orange:
+    aliases:
+      - Orange Juice
+      - Fresh Orange Juice
+      - Orange
+    flavors:
+      - citrus
+      - orange
+      - sweet
+
+  grapefruit:
+    aliases:
+      - Grapefruit Juice
+      - Fresh Grapefruit Juice
+    flavors:
+      - citrus
+      - grapefruit
+      - bitter
+
+  pineapple:
+    flavors:
+      - tropical
+      - sweet
+      - bright
+
+  berry:
+    flavors:
+      - fruity
+      - sweet
+
+  simple_syrup:
+    aliases:
+      - Simple Syrup
+      - Sugar Syrup
+      - 1:1 Syrup
+      - Rich Simple Syrup
+    flavors:
+      - sweet
+
+  demerara_syrup:
+    aliases:
+      - Demerara Syrup
+      - Demerara Sugar Syrup
+    flavors:
+      - sweet
+      - caramel
+      - molasses
+
+  honey:
+    aliases:
+      - Honey Syrup
+      - Honey
+    flavors:
+      - sweet
+      - honey
+      - floral
+
+  maple_syrup:
+    aliases:
+      - Maple Syrup
+    flavors:
+      - sweet
+      - caramel
+      - earthy
+
+  orgeat:
+    aliases:
+      - Orgeat
+      - Almond Syrup
+    flavors:
+      - sweet
+      - nutty
+      - floral
+
+  grenadine:
+    aliases:
+      - Grenadine
+
+  orange_liqueur:
+    aliases:
+      - Cointreau
+      - Triple Sec
+      - Curaçao
+      - Dry Curaçao
+      - Grand Marnier
+    flavors:
+      - sweet
+      - orange
+      - citrus
+
+  coffee_liqueur:
+    aliases:
+      - Coffee Liqueur
+      - Kahlúa
+    flavors:
+      - sweet
+      - coffee
+      - bitter
+
+  herbal_liqueur:
+    aliases:
+      - Chartreuse
+      - Green Chartreuse
+      - Yellow Chartreuse
+      - Benedictine
+      - St-Germain
+    flavors:
+      - herbal
+      - sweet
+      - complex
+
+  maraschino:
+    aliases:
+      - Maraschino
+      - Luxardo Maraschino
+
+  cream_liqueur:
+    flavors:
+      - sweet
+      - rich
+      - creamy
+
+  aromatic_bitters:
+    aliases:
+      - Angostura Bitters
+      - Aromatic Bitters
+    flavors:
+      - bitter
+      - baking_spice
+      - herbal
+
+  orange_bitters:
+    aliases:
+      - Orange Bitters
+      - Regans Orange Bitters
+    flavors:
+      - bitter
+      - orange
+      - citrus
+
+  saline:
+    aliases:
+      - Saline
+      - Salt Solution
+    flavors:
+      - salty
+
+  olive_brine:
+    aliases:
+      - Olive Brine
+    flavors:
+      - salty
+      - savory
+      - umami
+
+  egg_white:
+    flavors:
+      - creamy
+      - round
+
+  cream:
+    flavors:
+      - rich
+      - creamy
+
+  soda:
+    flavors:
+      - refreshing
+      - light
+
