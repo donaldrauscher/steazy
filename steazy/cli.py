@@ -30,12 +30,12 @@ def chat(message):
         click.echo("Starting interactive chat session with Steazy. Type 'exit' or 'quit' to end.")
         while True:
             try:
-                user_input = click.prompt("You", type=str)
+                user_input = click.prompt(click.style("You", fg="green"), type=str)
                 if user_input.lower() in ['exit', 'quit']:
                     click.echo("Goodbye!")
                     break
                 response = chat_with_agent(user_input, thread_id=thread_id)
-                click.echo(f"Steazy: {response}")
+                click.echo(click.style("Steazy: ", fg="magenta") + response)
             except (KeyboardInterrupt, EOFError):
                 click.echo("\nGoodbye!")
                 break

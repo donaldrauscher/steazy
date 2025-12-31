@@ -1,4 +1,10 @@
 import re
+import yaml
+import glob
+from typing import List, Optional
+from fuzzywuzzy import process
+from steazy.config import RECIPES_DIR
+from steazy.models import Recipe
 
 def normalize_recipe_fractions(recipe_dict):
     """Recursively clean up fraction characters in the recipe dict."""
@@ -73,3 +79,66 @@ def to_float(value):
     except ValueError:
         return value # Return original string if not parseable
 
+def load_all_recipes() -> List[Recipe]:
+    """Loads all recipes from YAML files in the recipes directory."""
+    recipes = []
+    for filepath in glob.glob(str(RECIPES_DIR / "*.yaml")):
+        try:
+            with open(filepath, 'r') as f:
+                data = yaml.safe_load(f)
+                recipes.append(Recipe(**data))
+        except Exception as e:
+            print(f"Error loading recipe {filepath}: {e}")
+    return recipes
+
+def find_recipes(query: str, recipes: List[Recipe], limit: int = 5) -> List[Recipe]:
+    """
+    Finds the best matching recipes for the given query using fuzzy matching.
+    Returns a list of matching recipes with score > 65.
+    """
+    if not recipes:
+        return []
+        
+    recipe_names = [r.name for r in recipes]
+    
+    # Get top N matches
+    results = process.extract(query, recipe_names, limit=limit)
+    
+    matched_recipes = []
+    seen_names = set()
+    
+    for name, score in results:
+        # Use a slightly higher threshold for multiple matches to be relevant
+        if score > 65:
+            # Find the recipe object
+            for r in recipes:
+                if r.name == name and r.name not in seen_names:
+                    matched_recipes.append(r)
+                    seen_names.add(r.name)
+                    break
+                    
+    return matched_recipes
+
+def format_recipe_to_string(recipe: Recipe) -> str:
+    """Formats a recipe into a readable string for the user."""
+    lines = []
+    
+    # Check for Steazy variation
+    if recipe.tags and "steazy" in [t.lower() for t in recipe.tags]:
+        lines.append("*** STEAZY VARIATION ***\n")
+    
+    lines.append(f"**{recipe.name}**")
+    
+    if recipe.flavors:
+        lines.append(f"*Flavor Profile: {', '.join(recipe.flavors)}*")
+    
+    lines.append("\n**Ingredients:**")
+    for ing in recipe.ingredients:
+        quantity = ing.quantity if ing.quantity else ""
+        unit = f" {ing.unit}" if ing.unit else ""
+        lines.append(f"- {quantity}{unit} {ing.item}")
+        
+    lines.append("\n**Preparation:**")
+    lines.append(recipe.prep)
+    
+    return "\n".join(lines)
