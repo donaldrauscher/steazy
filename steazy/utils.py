@@ -130,13 +130,17 @@ def format_recipe_to_string(recipe: Recipe) -> str:
     lines.append(f"**{recipe.name}**")
     
     if recipe.flavors:
-        lines.append(f"*Flavor Profile: {', '.join(recipe.flavors)}*")
+        # Flavor is a str Enum, so this works, but let's be safe and access .value if needed
+        # Since Flavor(str, Enum), iter gives members which behave like strings.
+        flavor_strs = [f.value if hasattr(f, 'value') else str(f) for f in recipe.flavors]
+        lines.append(f"*Flavor Profile: {', '.join(flavor_strs)}*")
     
     lines.append("\n**Ingredients:**")
     for ing in recipe.ingredients:
         quantity = ing.quantity if ing.quantity else ""
         unit = f" {ing.unit}" if ing.unit else ""
-        lines.append(f"- {quantity}{unit} {ing.item}")
+        # Use ingredient for display
+        lines.append(f"- {quantity}{unit} {ing.ingredient}")
         
     lines.append("\n**Preparation:**")
     lines.append(recipe.prep)

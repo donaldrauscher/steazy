@@ -2,8 +2,8 @@ import uuid
 import click
 import os
 from steazy.agent import chat_with_agent
-from steazy.recipes.ingest import ingest_recipes
-from steazy.recipes.enrich import process_library_enrichment
+from steazy.recipes.extract import extract_recipes
+from steazy.recipes.enrich import process_library_enrichment, process_library_clear_enrichment
 from steazy.config import RAW_DATA_DIR
 
 @click.group()
@@ -47,8 +47,8 @@ def recipes():
 
 @recipes.command()
 @click.argument('path', required=False)
-def ingest(path):
-    """Ingest cocktail recipes from a DOCX file.
+def extract(path):
+    """Extract cocktail recipes from a DOCX file.
     
     PATH is the path to the cocktail recipes document. 
     Defaults to 'Cocktail Recipes.docx' in the raw data directory.
@@ -56,7 +56,7 @@ def ingest(path):
     if not path:
         path = str(RAW_DATA_DIR / 'Cocktail Recipes.docx')
     
-    ingest_recipes(path)
+    extract_recipes(path)
 
 @recipes.command()
 @click.argument('name', required=False)
@@ -67,6 +67,21 @@ def enrich(name):
     If not provided, all recipes will be enriched.
     """
     process_library_enrichment(name)
+
+@recipes.command(name="enrich-rm")
+@click.argument('name', required=False)
+@click.option('--dry-run', is_flag=True, default=False, help="Show what would change without writing files.")
+def clear_enrichment(name, dry_run):
+    """Remove enrichment fields from recipes (ingredient matches + flavors).
+
+    NAME is the optional name of a specific cocktail recipe to clear.
+    If not provided, all recipes will be cleared.
+    """
+    changed, considered = process_library_clear_enrichment(name, dry_run=dry_run)
+    if dry_run:
+        click.echo(f"[dry-run] Would clear enrichment for {changed}/{considered} recipe file(s).")
+    else:
+        click.echo(f"Cleared enrichment for {changed}/{considered} recipe file(s).")
 
 if __name__ == '__main__':
     cli()

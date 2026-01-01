@@ -9,7 +9,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import PydanticOutputParser
 
 from steazy.llm import get_llm
-from steazy.models import Recipe, RecipeList, RecipeBaseList
+from steazy.models import Recipe, RecipeList, RecipeListExtract, RecipeIngredient
 from steazy.config import RECIPES_DIR
 from steazy.utils import normalize_recipe_fractions, to_float
 
@@ -26,7 +26,7 @@ def save_recipe_to_yaml(recipe: Recipe, output_dir=RECIPES_DIR):
         os.makedirs(output_dir)
     
     # Convert Pydantic model to dict
-    recipe_dict = recipe.model_dump()
+    recipe_dict = recipe.model_dump(mode='json')
     
     # Clean up fractions
     recipe_dict = normalize_recipe_fractions(recipe_dict)
@@ -53,7 +53,7 @@ def create_extraction_chain(llm, system_prompt):
     """
     try:
         # Check if we can inject system instructions into with_structured_output
-        structured_llm = llm.with_structured_output(RecipeBaseList)
+        structured_llm = llm.with_structured_output(RecipeListExtract)
         prompt = ChatPromptTemplate.from_messages([
             ("system", system_prompt.replace("{format_instructions}", "")), 
             ("human", "{text}")
@@ -62,7 +62,7 @@ def create_extraction_chain(llm, system_prompt):
         return chain
     except Exception:
         # Fallback to standard parser
-        parser = PydanticOutputParser(pydantic_object=RecipeBaseList)
+        parser = PydanticOutputParser(pydantic_object=RecipeListExtract)
         # Inject format instructions directly into the prompt via partial
         prompt = ChatPromptTemplate.from_messages([
             ("system", system_prompt),
@@ -75,19 +75,46 @@ def create_extraction_chain(llm, system_prompt):
 def process_chain_result(result):
     """
     Normalizes the output from the extraction chain into a list of Recipe objects.
+    We need to manually promote RecipeIngredientExtract to RecipeIngredient.
     """
-    if isinstance(result, RecipeBaseList):
-        return [Recipe(**r.model_dump()) for r in result.recipes]
+    recipes = []
+    
+    # Extract list of RecipeExtract objects
+    if isinstance(result, RecipeListExtract):
+        base_recipes = result.recipes
     elif isinstance(result, RecipeList):
-        return result.recipes
+        # Should not happen with RecipeListExtract but for safety
+        base_recipes = result.recipes 
     elif isinstance(result, dict) and 'recipes' in result:
-         return [Recipe(**r) for r in result['recipes']]
+        # If dict, we might need to cast to RecipeExtract first or process manually
+         # Let's assume it matches RecipeExtract structure
+         from steazy.models import RecipeExtract
+         base_recipes = [RecipeExtract(**r) for r in result['recipes']]
     elif isinstance(result, list):
-         return [Recipe(**r) for r in result]
+         from steazy.models import RecipeExtract
+         base_recipes = [RecipeExtract(**r) for r in result]
     else:
         raise ValueError(f"Unexpected result type: {type(result)}")
+        
+    for base in base_recipes:
+        # Convert RecipeIngredientExtract to RecipeIngredient
+        # RecipeIngredient inherits from RecipeIngredientExtract so we can just dump and load
+        ingredients = []
+        for ing in base.ingredients:
+            # We create RecipeIngredient from RecipeIngredientExtract data
+            ingredients.append(RecipeIngredient(**ing.model_dump()))
+            
+        # Create full Recipe object
+        recipe = Recipe(
+            name=base.name,
+            prep=base.prep,
+            ingredients=ingredients
+        )
+        recipes.append(recipe)
+        
+    return recipes
 
-def ingest_recipes(docx_path):
+def extract_recipes(docx_path):
     if not os.path.exists(docx_path):
         print(f"Error: {docx_path} not found.")
         return

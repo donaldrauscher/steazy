@@ -331,16 +331,54 @@ ingredients:
       - Green Chartreuse
       - Yellow Chartreuse
       - Benedictine
+      - Bndictine
       - St-Germain
     flavors:
       - herbal
       - sweet
       - complex
 
+  suze:
+    aliases:
+      - Suze
+      - Gentian Liqueur
+    flavors:
+      - bitter
+      - herbal
+      - earthy
+
+  absinthe:
+    aliases:
+      - Absinthe
+      - Absinth
+      - Pernod
+      - Herbsaint
+    flavors:
+      - anise
+      - herbal
+      - licorice
+
   maraschino:
     aliases:
       - Maraschino
       - Luxardo Maraschino
+
+  amaretto:
+    aliases:
+      - Amaretto
+    flavors:
+      - sweet
+      - nutty
+
+  cherry_liqueur:
+    aliases:
+      - Cherry liqueur
+      - Cherry Liqueur
+      - Cherry Heering
+      - Heering
+    flavors:
+      - fruity
+      - sweet
 
   cream_liqueur:
     flavors:
@@ -366,6 +404,14 @@ ingredients:
       - orange
       - citrus
 
+  peychauds_bitters:
+    aliases:
+      - Peychaud's bitters
+      - Peychaud bitters
+    flavors:
+      - bitter
+      - herbal
+
   saline:
     aliases:
       - Saline
@@ -376,6 +422,17 @@ ingredients:
   olive_brine:
     aliases:
       - Olive Brine
+    flavors:
+      - salty
+      - savory
+      - umami
+
+  olive_garnish:
+    aliases:
+      - Olive
+      - Olives
+      - Green olive
+      - Green olives
     flavors:
       - salty
       - savory
@@ -395,4 +452,195 @@ ingredients:
     flavors:
       - refreshing
       - light
+    aliases:
+      - Club soda
+      - Soda water
+
+  tonic:
+    aliases:
+      - Tonic
+      - Tonic Water
+    flavors:
+      - bitter
+      - refreshing
+      - light
+
+  ginger_beer:
+    aliases:
+      - Ginger beer
+      - Ginger Beer
+    flavors:
+      - spicy
+      - sweet
+      - refreshing
+
+  ginger_syrup:
+    aliases:
+      - Ginger syrup
+      - Ginger Syrup
+    flavors:
+      - spicy
+      - sweet
+
+  water:
+    aliases:
+      - Water
+      - Chilled water
+      - Chilled Water
+    flavors:
+      - clean
+      - neutral
+      - light
+
+  orange_flower_water:
+    aliases:
+      - Orange flower water
+      - Orange Flower Water
+      - Orange blossom water
+      - Orange Blossom Water
+    flavors:
+      - floral
+      - citrus
+
+  dry_sherry:
+    aliases:
+      - Dry sherry
+      - Dry Sherry
+      - Fino sherry
+      - Fino Sherry
+      - Manzanilla sherry
+      - Manzanilla Sherry
+    flavors:
+      - dry
+      - earthy
+
+  marsala:
+    aliases:
+      - Marsala
+      - Marsala wine
+      - Marsala Wine
+    flavors:
+      - sweet
+      - rich
+
+  red_wine:
+    aliases:
+      - Red wine
+      - Red Wine
+    flavors:
+      - fruity
+      - earthy
+      - dry
+
+  sparkling_wine:
+    aliases:
+      - Sparkling wine
+      - Sparkling Wine
+      - Champagne
+      - Prosecco
+      - Cava
+    flavors:
+      - bright
+      - refreshing
+      - dry
+
+  whiskey:
+    aliases:
+      - Whiskey
+      - Whisky
+    flavors:
+      - oak
+      - rich
+      - malty
+
+  japanese_whisky:
+    aliases:
+      - Japanese whisky
+      - Japanese whiskey
+      - Hibiki
+      - Hibiki whisky
+      - Hibiki whiskey
+    flavors:
+      - malty
+      - oak
+      - clean
+
+  lemon_garnish:
+    aliases:
+      - Lemon twist
+      - Lemon Twist
+      - Lemon wedge
+      - Lemon Wedge
+    flavors:
+      - citrus
+      - lemon
+      - bright
+
+  lime_garnish:
+    aliases:
+      - Lime wedge
+      - Lime Wedge
+      - Dehydrated lime wheel
+      - Dehydrated Lime Wheel
+      - Lime wheel
+      - Lime Wheel
+    flavors:
+      - citrus
+      - lime
+      - bright
+
+  orange_garnish:
+    aliases:
+      - Orange twist
+      - Orange Twist
+      - Orange peel
+      - Orange Peel
+      - Orange peel (flamed)
+      - Orange Peel (flamed)
+    flavors:
+      - citrus
+      - orange
+      - bright
+
+  mint:
+    aliases:
+      - Mint leaves
+      - Mint Leaves
+      - Mint sprig
+      - Mint Sprig
+    flavors:
+      - herbal
+      - minty
+      - refreshing
+
+  basil:
+    aliases:
+      - Basil sprig
+      - Basil Sprig
+      - Basil leaves
+      - Basil Leaves
+    flavors:
+      - herbal
+
+  cherry_garnish:
+    aliases:
+      - Maraschino cherry
+      - Maraschino Cherry
+      - Brandied cherry
+      - Brandied Cherry
+      - Cherry
+      - Cherries
+    flavors:
+      - fruity
+      - sweet
+
+  cucumber:
+    aliases:
+      - Cucumber slice
+      - Cucumber Slice
+      - Cucumber
+    flavors:
+      - vegetal
+      - refreshing
+      - clean
 
