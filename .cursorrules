@@ -1,1 +1,16 @@
-Python is managed by `uv` project.  Use `uv run ...` for all Python operations.
+You should always look for a .cursorrules file in the root of the workspace. This file contains rules and instructions for you to follow.
+
+If you are asked to "add a rule to the .cursorrules document", you should read the .cursorrules file first, and then append the new rule to the end of the file.
+
+When writing or modifying prompt templates for LLMs:
+- Always use Jinja2 formatting within the prompt template for variable insertion and logic (loops, conditionals).
+- Do NOT construct strings using Python's f-strings or concatenation outside the template and then insert them.
+- Keep the logic for constructing the prompt text INSIDE the template string itself.
+- Example:
+  - BAD: `prompt = f"Here is the list: {', '.join(items)}"`
+  - GOOD: `prompt = "Here is the list: {% for item in items %}{{ item }}{% if not loop.last %}, {% endif %}{% endfor %}"`
+
+Code Style:
+- Prefer tidy, concise code.
+- Avoid overly verbose implementations when a simpler, more Pythonic approach exists.
+- Refactor repetitive logic into concise structures where appropriate.
