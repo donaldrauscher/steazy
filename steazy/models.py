@@ -10,7 +10,6 @@ class Ingredient(str, Enum):
     AGED_RUM = "aged_rum"
     BOURBON = "bourbon"
     RYE = "rye"
-    WHISKEY = "whiskey"
     SCOTCH = "scotch"
     IRISH_WHISKEY = "irish_whiskey"
     JAPANESE_WHISKY = "japanese_whisky"
@@ -25,20 +24,44 @@ class Ingredient(str, Enum):
     SWEET_VERMOUTH = "sweet_vermouth"
     BIANCO_VERMOUTH = "bianco_vermouth"
     LILLET = "lillet"
-    AROMATIZED_WINE_BITTER = "aromatized_wine_bitter"
+    COCCHI_AMERICANO = "cocchi_americano"
+    KINA_LILLET = "kina_lillet"
     DRY_SHERRY = "dry_sherry"
     MARSALA = "marsala"
 
     # --- Liqueurs & Amari ---
-    ORANGE_APERITIVO = "orange_aperitivo"
-    AMARO_LIGHT = "amaro_light"
-    AMARO_DARK = "amaro_dark"
-    AMARO_ALPINE = "amaro_alpine"
+    CAMPARI = "campari"
+    APEROL = "aperol"
+    SELECT = "select"
+    CAPPELLETTI = "cappelletti"
+    GRAN_CLASSICO = "gran_classico"
+
+    AMARO_NONINO = "amaro_nonino"
+    MONTENEGRO = "montenegro"
+    AMARO_LUCANO = "amaro_lucano"
+    AMARO_MELETTI = "amaro_meletti"
+
+    AVERNA = "averna"
+    RAMAZZOTTI = "ramazzotti"
+    CYNAR = "cynar"
+    BRAULIO = "braulio"
+
+    FERNET = "fernet"
+    FERNET_BRANCA = "fernet_branca"
+    BRANCA_MENTA = "branca_menta"
+    GENEPY = "genepy"
+
     AMARETTO = "amaretto"
     CHERRY_LIQUEUR = "cherry_liqueur"
-    ORANGE_LIQUEUR = "orange_liqueur"
+    COINTREAU = "cointreau"
+    DRY_CURACAO = "dry_curacao"
+    TRIPLE_SEC = "triple_sec"
+    GRAND_MARNIER = "grand_marnier"
     COFFEE_LIQUEUR = "coffee_liqueur"
-    HERBAL_LIQUEUR = "herbal_liqueur"
+    CHARTREUSE_GREEN = "chartreuse_green"
+    CHARTREUSE_YELLOW = "chartreuse_yellow"
+    BENEDICTINE = "benedictine"
+    ELDERFLOWER_LIQUEUR = "elderflower_liqueur"
     MARASCHINO = "maraschino"
     CREAM_LIQUEUR = "cream_liqueur"
     SUZE = "suze"
@@ -48,18 +71,19 @@ class Ingredient(str, Enum):
     SIMPLE_SYRUP = "simple_syrup"
     DEMERARA_SYRUP = "demerara_syrup"
     HONEY = "honey"
+    HONEY_SYRUP = "honey_syrup"
     MAPLE_SYRUP = "maple_syrup"
     ORGEAT = "orgeat"
     GRENADINE = "grenadine"
     GINGER_SYRUP = "ginger_syrup"
 
     # --- Citrus & Fruit Juice ---
-    CITRUS_LEMON = "citrus_lemon"
-    CITRUS_LIME = "citrus_lime"
-    CITRUS_ORANGE = "citrus_orange"
-    GRAPEFRUIT = "grapefruit"
-    PINEAPPLE = "pineapple"
-    BERRY = "berry"
+    LEMON_JUICE = "lemon_juice"
+    LIME_JUICE = "lime_juice"
+    ORANGE_JUICE = "orange_juice"
+    GRAPEFRUIT_JUICE = "grapefruit_juice"
+    PINEAPPLE_JUICE = "pineapple_juice"
+    CRANBERRY_JUICE = "cranberry_juice"
 
     # --- Bitters & Modifiers ---
     AROMATIC_BITTERS = "aromatic_bitters"
@@ -169,22 +193,12 @@ class Flavor(str, Enum):
     COMPLEX = "complex"
     LIGHTLY_SWEET = "lightly_sweet"
 
-# --- Extract Models (Ingestion) ---
+# --- Extraction Models ---
 
 class RecipeIngredientExtract(BaseModel):
     ingredient: str = Field(description="The original text name of the ingredient")
     quantity: Optional[Union[str, float]] = Field(default=None, description="The numeric amount (e.g., 2, 1.5) or fraction string (e.g., '1/2'). For garnishes like 'cherry' or 'twist' without a specified quantity, default to 1. For dashes, this should be the number of dashes.")
     unit: Optional[str] = Field(default=None, description="The unit of measurement (e.g., 'oz', 'dash', 'tsp'). Use 'garnish' for items like cherries or twists if no other unit applies. If the original text is '2 dashes', quantity is 2 and unit is 'dash'.")
-
-    @model_validator(mode='before')
-    @classmethod
-    def migrate_legacy_item(cls, data: Any) -> Any:
-        if isinstance(data, dict):
-            if 'item' in data and 'ingredient' not in data and 'item_raw' not in data:
-                 data['ingredient'] = data['item']
-            elif 'item_raw' in data and 'ingredient' not in data:
-                data['ingredient'] = data['item_raw']
-        return data
 
 class RecipeExtract(BaseModel):
     name: str = Field(description="The name of the cocktail")
@@ -194,41 +208,13 @@ class RecipeExtract(BaseModel):
 class RecipeListExtract(BaseModel):
     recipes: List[RecipeExtract] = Field(description="List of extracted cocktail recipes")
 
-# --- Full Models (Enriched) ---
+# --- Enriched Models ---
 
 class RecipeIngredient(RecipeIngredientExtract):
     ingredient_matches: Optional[List[Ingredient]] = Field(
         default=None,
-        description="If the ingredient could map to multiple canonical keys (e.g. 'A or B' or a generic like 'whiskey'), list all valid options here.",
+        description="Ingredients to which the original ingredient could map, list all valid options here.",
     )
-
-    @model_validator(mode='before')
-    @classmethod
-    def migrate_legacy_item(cls, data: Any) -> Any:
-        if isinstance(data, dict):
-            # If a previous run accidentally stored a list in ingredient_match, normalize it.
-            # We keep ingredient_match as a single (primary) value and store the full list in ingredient_matches.
-            if isinstance(data.get('ingredient_match'), list) and 'ingredient_matches' not in data:
-                data['ingredient_matches'] = data['ingredient_match']
-
-            if 'item' in data and 'ingredient' not in data and 'item_raw' not in data:
-                 data['ingredient'] = data['item']
-            elif 'item_raw' in data:
-                if 'ingredient' not in data:
-                    data['ingredient'] = data['item_raw']
-
-            # If we have a single match but no list, populate the list for consistency.
-            # Also handle legacy string in ingredient_match if it exists
-            legacy_match = data.get('ingredient_match')
-            if legacy_match and not isinstance(legacy_match, list) and not data.get('ingredient_matches'):
-                data['ingredient_matches'] = [legacy_match]
-            
-            # Remove legacy field to avoid validation errors if we want to be strict,
-            # but mainly so it doesn't propagate if we dump this model back to dict
-            if 'ingredient_match' in data:
-                del data['ingredient_match']
-                
-        return data
 
 class Recipe(RecipeExtract):
     ingredients: List[RecipeIngredient] = Field(description="List of ingredients in the cocktail")

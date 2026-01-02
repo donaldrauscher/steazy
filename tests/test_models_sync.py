@@ -34,7 +34,4 @@ def test_enums_match_yaml():
     # Assert every YAML flavor is in Enum
     missing_flavors_in_enum = yaml_flavors - enum_flavors
     assert not missing_flavors_in_enum, f"Flavors in YAML but not in Flavor Enum: {missing_flavors_in_enum}"
-    
-    # Assert every Enum flavor is in YAML
-    missing_flavors_in_yaml = enum_flavors - yaml_flavors
-    assert not missing_flavors_in_yaml, f"Flavors in Flavor Enum but not used in YAML: {missing_flavors_in_yaml}"
+

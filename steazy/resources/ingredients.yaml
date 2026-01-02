@@ -1,646 +1,685 @@
 version: 1.0
-
 ingredients:
   gin:
     aliases:
-      - Gin
-      - London Dry Gin
-      - Plymouth Gin
-      - Old Tom Gin
+      - gin
+      - london dry gin
+      - old tom gin
+      - plymouth gin
     flavors:
       - botanical
       - herbal
       - dry
       - piney
-
   vodka:
     aliases:
-      - Vodka
+      - vodka
     flavors:
       - neutral
       - clean
       - dry
-
   white_rum:
     flavors:
       - clean
       - lightly_sweet
-
   aged_rum:
     flavors:
       - caramel
       - vanilla
       - molasses
-
   bourbon:
     aliases:
-      - Bourbon
-      - Kentucky Bourbon
+      - bourbon
+      - kentucky bourbon
     flavors:
       - vanilla
       - caramel
       - sweet
       - oak
-
   rye:
     aliases:
-      - Rye
-      - Rye Whiskey
-      - Rye Whisky
+      - rye
+      - rye whiskey
+      - rye whisky
     flavors:
       - spicy
       - baking_spice
       - dry
-
   scotch:
     aliases:
-      - Scotch
-      - Scotch Whisky
-      - Blended Scotch
-      - Single Malt Scotch
+      - blended scotch
+      - scotch
+      - scotch whisky
+      - single malt scotch
     flavors:
       - malty
       - earthy
       - smoky
-
   irish_whiskey:
     aliases:
-      - Irish Whiskey
-
-  mezcal:
+      - irish whiskey
+  japanese_whisky:
     aliases:
-      - Mezcal
+      - hibiki
+      - hibiki whiskey
+      - hibiki whisky
+      - japanese whiskey
+      - japanese whisky
     flavors:
-      - smoky
-      - earthy
-      - vegetal
-
-  tequila_blanco:
-    aliases:
-      - Tequila
-      - Blanco Tequila
-      - Silver Tequila
-    flavors:
-      - vegetal
-      - peppery
-      - bright
-
-  tequila_reposado:
-    aliases:
-      - Reposado Tequila
-    flavors:
-      - vanilla
+      - malty
       - oak
-      - peppery
-
-  tequila_anejo:
-    aliases:
-      - Añejo Tequila
-      - Anejo Tequila
-
+      - clean
   brandy_cognac:
     aliases:
-      - Brandy
-      - Cognac
+      - brandy
+      - cognac
+      - pisco
     flavors:
       - fruity
       - oak
       - rich
-
+  mezcal:
+    aliases:
+      - mezcal
+    flavors:
+      - smoky
+      - earthy
+      - vegetal
+  tequila_blanco:
+    aliases:
+      - blanco tequila
+      - silver tequila
+      - tequila
+    flavors:
+      - vegetal
+      - peppery
+      - bright
+  tequila_reposado:
+    aliases:
+      - reposado tequila
+    flavors:
+      - vanilla
+      - oak
+      - peppery
+  tequila_anejo:
+    aliases:
+      - anejo tequila
+      - añejo tequila
   dry_vermouth:
     aliases:
-      - Dry Vermouth
-      - French Vermouth
-      - Noilly Prat
-      - Dolin Dry
+      - dolin dry
+      - dry vermouth
+      - french vermouth
+      - noilly prat
     flavors:
       - herbal
       - dry
       - floral
-
   sweet_vermouth:
     aliases:
-      - Sweet Vermouth
-      - Rosso Vermouth
-      - Italian Vermouth
-      - Vermouth Rosso
-      - Carpano Antica
-      - Cocchi di Torino
+      - carpano antica
+      - cocchi di torino
+      - italian vermouth
+      - rosso vermouth
+      - sweet vermouth
+      - vermouth rosso
     flavors:
       - sweet
       - herbal
       - caramel
-
   bianco_vermouth:
     aliases:
-      - Bianco Vermouth
-      - Blanc Vermouth
-      - Dolin Blanc
+      - bianco vermouth
+      - blanc vermouth
+      - dolin blanc
     flavors:
       - floral
       - lightly_sweet
       - herbal
-
   lillet:
     aliases:
-      - Lillet Blanc
-      - Lillet
-
-  aromatized_wine_bitter:
+      - lillet
+      - lillet blanc
+  cocchi_americano:
     aliases:
-      - Cocchi Americano
-      - Kina Lillet
+      - cocchi americano
     flavors:
       - bitter
       - herbal
       - quinine
-
-  orange_aperitivo:
+  kina_lillet:
     aliases:
-      - Campari
-      - Aperol
-      - Select
-      - Cappelletti
-      - Gran Classico
+      - kina lillet
+    flavors:
+      - bitter
+      - herbal
+      - quinine
+  dry_sherry:
+    aliases:
+      - dry sherry
+      - fino sherry
+      - manzanilla sherry
+    flavors:
+      - dry
+      - earthy
+  marsala:
+    aliases:
+      - marsala
+      - marsala wine
+    flavors:
+      - sweet
+      - rich
+  campari:
+    aliases:
+      - campari
     flavors:
       - bitter
       - orange
       - aperitivo
       - herbal
-
-  amaro_light:
+  aperol:
     aliases:
-      - Amaro Nonino
-      - Montenegro
-      - Amaro Lucano
-      - Amaro Meletti
+      - aperol
+    flavors:
+      - bitter
+      - orange
+      - aperitivo
+      - herbal
+  select:
+    aliases:
+      - select
+    flavors:
+      - bitter
+      - orange
+      - aperitivo
+      - herbal
+  cappelletti:
+    aliases:
+      - cappelletti
+    flavors:
+      - bitter
+      - orange
+      - aperitivo
+      - herbal
+  gran_classico:
+    aliases:
+      - gran classico
+    flavors:
+      - bitter
+      - orange
+      - aperitivo
+      - herbal
+  amaro_nonino:
+    aliases:
+      - amaro nonino
     flavors:
       - bitter
       - herbal
       - citrus
       - orange
-
-  amaro_dark:
+  montenegro:
     aliases:
-      - Averna
-      - Ramazzotti
-      - Cynar
-      - Braulio
+      - montenegro
+    flavors:
+      - bitter
+      - herbal
+      - citrus
+      - orange
+  amaro_lucano:
+    aliases:
+      - amaro lucano
+    flavors:
+      - bitter
+      - herbal
+      - citrus
+      - orange
+  amaro_meletti:
+    aliases:
+      - amaro meletti
+    flavors:
+      - bitter
+      - herbal
+      - citrus
+      - orange
+  averna:
+    aliases:
+      - averna
     flavors:
       - bitter
       - herbal
       - caramel
       - earthy
-
-  amaro_alpine:
+  ramazzotti:
     aliases:
-      - Fernet
-      - Fernet-Branca
-      - Branca Menta
-      - Genepy
+      - ramazzotti
+    flavors:
+      - bitter
+      - herbal
+      - caramel
+      - earthy
+  cynar:
+    aliases:
+      - cynar
+    flavors:
+      - bitter
+      - herbal
+      - caramel
+      - earthy
+  braulio:
+    aliases:
+      - braulio
+    flavors:
+      - bitter
+      - herbal
+      - caramel
+      - earthy
+  fernet:
+    aliases:
+      - fernet
     flavors:
       - bitter
       - herbal
       - piney
       - minty
-
-  citrus_lemon:
+  fernet_branca:
     aliases:
-      - Lemon Juice
-      - Fresh Lemon Juice
-      - Lemon
+      - fernet branca
+      - fernet-branca
     flavors:
-      - sour
-      - citrus
-      - lemon
-      - bright
-
-  citrus_lime:
-    aliases:
-      - Lime Juice
-      - Fresh Lime Juice
-      - Lime
-    flavors:
-      - sour
-      - citrus
-      - lime
-      - bright
-
-  citrus_orange:
-    aliases:
-      - Orange Juice
-      - Fresh Orange Juice
-      - Orange
-    flavors:
-      - citrus
-      - orange
-      - sweet
-
-  grapefruit:
-    aliases:
-      - Grapefruit Juice
-      - Fresh Grapefruit Juice
-    flavors:
-      - citrus
-      - grapefruit
       - bitter
-
-  pineapple:
-    flavors:
-      - tropical
-      - sweet
-      - bright
-
-  berry:
-    flavors:
-      - fruity
-      - sweet
-
-  simple_syrup:
+      - herbal
+      - piney
+      - minty
+  branca_menta:
     aliases:
-      - Simple Syrup
-      - Sugar Syrup
-      - 1:1 Syrup
-      - Rich Simple Syrup
+      - branca menta
     flavors:
-      - sweet
-
-  demerara_syrup:
+      - bitter
+      - herbal
+      - piney
+      - minty
+  genepy:
     aliases:
-      - Demerara Syrup
-      - Demerara Sugar Syrup
+      - genepy
     flavors:
-      - sweet
-      - caramel
-      - molasses
-
-  honey:
+      - bitter
+      - herbal
+      - piney
+      - minty
+  amaretto:
     aliases:
-      - Honey Syrup
-      - Honey
-    flavors:
-      - sweet
-      - honey
-      - floral
-
-  maple_syrup:
-    aliases:
-      - Maple Syrup
-    flavors:
-      - sweet
-      - caramel
-      - earthy
-
-  orgeat:
-    aliases:
-      - Orgeat
-      - Almond Syrup
+      - amaretto
     flavors:
       - sweet
       - nutty
-      - floral
-
-  grenadine:
+  cherry_liqueur:
     aliases:
-      - Grenadine
-
-  orange_liqueur:
+      - cherry heering
+      - cherry liqueur
+      - heering
+    flavors:
+      - fruity
+      - sweet
+  cointreau:
     aliases:
-      - Cointreau
-      - Triple Sec
-      - Curaçao
-      - Dry Curaçao
-      - Grand Marnier
+      - cointreau
     flavors:
       - sweet
       - orange
       - citrus
-
+  dry_curacao:
+    aliases:
+      - curacao
+      - curaçao
+      - dry curacao
+    flavors:
+      - sweet
+      - orange
+      - citrus
+  triple_sec:
+    aliases:
+      - triple sec
+    flavors:
+      - sweet
+      - orange
+      - citrus
+  grand_marnier:
+    aliases:
+      - grand marnier
+    flavors:
+      - sweet
+      - orange
+      - citrus
   coffee_liqueur:
     aliases:
-      - Coffee Liqueur
-      - Kahlúa
+      - coffee liqueur
+      - kahlua
     flavors:
       - sweet
       - coffee
       - bitter
-
-  herbal_liqueur:
+  chartreuse_green:
     aliases:
-      - Chartreuse
-      - Green Chartreuse
-      - Yellow Chartreuse
-      - Benedictine
-      - Bndictine
-      - St-Germain
+      - green chartreuse
     flavors:
       - herbal
       - sweet
       - complex
-
-  suze:
+  chartreuse_yellow:
     aliases:
-      - Suze
-      - Gentian Liqueur
+      - yellow chartreuse
     flavors:
-      - bitter
       - herbal
-      - earthy
-
-  absinthe:
+      - sweet
+      - complex
+  benedictine:
     aliases:
-      - Absinthe
-      - Absinth
-      - Pernod
-      - Herbsaint
+      - benedictine
     flavors:
-      - anise
       - herbal
-      - licorice
-
+      - sweet
+      - complex
+  elderflower_liqueur:
+    aliases:
+      - st-germain
+    flavors:
+      - herbal
+      - sweet
+      - complex
   maraschino:
     aliases:
-      - Maraschino
-      - Luxardo Maraschino
-
-  amaretto:
-    aliases:
-      - Amaretto
-    flavors:
-      - sweet
-      - nutty
-
-  cherry_liqueur:
-    aliases:
-      - Cherry liqueur
-      - Cherry Liqueur
-      - Cherry Heering
-      - Heering
-    flavors:
-      - fruity
-      - sweet
-
+      - luxardo maraschino
+      - maraschino
   cream_liqueur:
     flavors:
       - sweet
       - rich
       - creamy
-
+  suze:
+    aliases:
+      - gentian liqueur
+      - suze
+    flavors:
+      - bitter
+      - herbal
+      - earthy
+  absinthe:
+    aliases:
+      - absinth
+      - absinthe
+      - herbsaint
+      - pernod
+    flavors:
+      - anise
+      - herbal
+      - licorice
+  simple_syrup:
+    aliases:
+      - 1:1 syrup
+      - rich simple syrup
+      - simple syrup
+      - sugar syrup
+    flavors:
+      - sweet
+  demerara_syrup:
+    aliases:
+      - demerara sugar syrup
+      - demerara syrup
+    flavors:
+      - sweet
+      - caramel
+      - molasses
+  honey_syrup:
+    aliases:
+      - honey simple syrup
+    flavors:
+      - sweet
+      - honey
+      - floral
+  honey:
+    flavors:
+      - sweet
+      - honey
+      - floral
+  maple_syrup:
+    aliases:
+      - maple syrup
+    flavors:
+      - sweet
+      - caramel
+      - earthy
+  orgeat:
+    aliases:
+      - almond syrup
+      - orgeat
+    flavors:
+      - sweet
+      - nutty
+      - floral
+  grenadine:
+    aliases:
+      - grenadine
+  ginger_syrup:
+    aliases:
+      - ginger syrup
+    flavors:
+      - spicy
+      - sweet
+  lemon_juice:
+    aliases:
+      - fresh lemon juice
+      - lemon juice
+    flavors:
+      - sour
+      - citrus
+      - lemon
+      - bright
+  lime_juice:
+    aliases:
+      - fresh lime juice
+      - lime juice
+    flavors:
+      - sour
+      - citrus
+      - lime
+      - bright
+  orange_juice:
+    aliases:
+      - fresh orange juice
+      - orange juice
+    flavors:
+      - citrus
+      - orange
+      - sweet
+  grapefruit_juice:
+    aliases:
+      - fresh grapefruit juice
+      - grapefruit juice
+    flavors:
+      - citrus
+      - grapefruit
+      - bitter
+  pineapple_juice:
+    aliases:
+      - fresh pineapple juice
+      - pineapple juice
+    flavors:
+      - tropical
+      - sweet
+      - bright
+  cranberry_juice:
+    aliases:
+      - cranberry juice
+      - straight cranberry juice
+    flavors:
+      - fruity
+      - berry
+      - sour
+      - bright
   aromatic_bitters:
     aliases:
-      - Angostura Bitters
-      - Aromatic Bitters
+      - angostura bitters
+      - aromatic bitters
     flavors:
       - bitter
       - baking_spice
       - herbal
-
   orange_bitters:
     aliases:
-      - Orange Bitters
-      - Regans Orange Bitters
+      - orange bitters
+      - regans orange bitters
     flavors:
       - bitter
       - orange
       - citrus
-
   peychauds_bitters:
     aliases:
-      - Peychaud's bitters
-      - Peychaud bitters
+      - peychaud bitters
+      - peychaud's bitters
+      - peychauds bitters
     flavors:
       - bitter
       - herbal
-
+  orange_flower_water:
+    aliases:
+      - orange blossom water
+      - orange flower water
+    flavors:
+      - floral
+      - citrus
   saline:
     aliases:
-      - Saline
-      - Salt Solution
+      - saline
+      - salt solution
     flavors:
       - salty
-
   olive_brine:
     aliases:
-      - Olive Brine
+      - olive brine
     flavors:
       - salty
       - savory
       - umami
-
-  olive_garnish:
-    aliases:
-      - Olive
-      - Olives
-      - Green olive
-      - Green olives
-    flavors:
-      - salty
-      - savory
-      - umami
-
   egg_white:
     flavors:
       - creamy
       - round
-
   cream:
     flavors:
       - rich
       - creamy
-
   soda:
     flavors:
       - refreshing
       - light
     aliases:
-      - Club soda
-      - Soda water
-
+      - club soda
+      - soda water
   tonic:
     aliases:
-      - Tonic
-      - Tonic Water
+      - tonic
+      - tonic water
     flavors:
       - bitter
       - refreshing
       - light
-
   ginger_beer:
     aliases:
-      - Ginger beer
-      - Ginger Beer
+      - ginger beer
     flavors:
       - spicy
       - sweet
       - refreshing
-
-  ginger_syrup:
-    aliases:
-      - Ginger syrup
-      - Ginger Syrup
-    flavors:
-      - spicy
-      - sweet
-
   water:
     aliases:
-      - Water
-      - Chilled water
-      - Chilled Water
+      - chilled water
+      - water
     flavors:
       - clean
       - neutral
       - light
-
-  orange_flower_water:
-    aliases:
-      - Orange flower water
-      - Orange Flower Water
-      - Orange blossom water
-      - Orange Blossom Water
-    flavors:
-      - floral
-      - citrus
-
-  dry_sherry:
-    aliases:
-      - Dry sherry
-      - Dry Sherry
-      - Fino sherry
-      - Fino Sherry
-      - Manzanilla sherry
-      - Manzanilla Sherry
-    flavors:
-      - dry
-      - earthy
-
-  marsala:
-    aliases:
-      - Marsala
-      - Marsala wine
-      - Marsala Wine
-    flavors:
-      - sweet
-      - rich
-
   red_wine:
     aliases:
-      - Red wine
-      - Red Wine
+      - red wine
     flavors:
       - fruity
       - earthy
       - dry
-
   sparkling_wine:
     aliases:
-      - Sparkling wine
-      - Sparkling Wine
-      - Champagne
-      - Prosecco
-      - Cava
+      - cava
+      - champagne
+      - prosecco
+      - sparkling wine
     flavors:
       - bright
       - refreshing
       - dry
-
-  whiskey:
+  olive_garnish:
     aliases:
-      - Whiskey
-      - Whisky
+      - green olive
+      - green olives
+      - olive
+      - olives
     flavors:
-      - oak
-      - rich
-      - malty
-
-  japanese_whisky:
-    aliases:
-      - Japanese whisky
-      - Japanese whiskey
-      - Hibiki
-      - Hibiki whisky
-      - Hibiki whiskey
-    flavors:
-      - malty
-      - oak
-      - clean
-
+      - salty
+      - savory
+      - umami
   lemon_garnish:
     aliases:
-      - Lemon twist
-      - Lemon Twist
-      - Lemon wedge
-      - Lemon Wedge
+      - lemon twist
+      - lemon wedge
     flavors:
       - citrus
       - lemon
       - bright
-
   lime_garnish:
     aliases:
-      - Lime wedge
-      - Lime Wedge
-      - Dehydrated lime wheel
-      - Dehydrated Lime Wheel
-      - Lime wheel
-      - Lime Wheel
+      - dehydrated lime wheel
+      - lime wedge
+      - lime wheel
     flavors:
       - citrus
       - lime
       - bright
-
   orange_garnish:
     aliases:
-      - Orange twist
-      - Orange Twist
-      - Orange peel
-      - Orange Peel
-      - Orange peel (flamed)
-      - Orange Peel (flamed)
+      - orange peel
+      - orange peel (flamed)
+      - orange twist
+      - orange wedge
     flavors:
       - citrus
       - orange
       - bright
-
   mint:
     aliases:
-      - Mint leaves
-      - Mint Leaves
-      - Mint sprig
-      - Mint Sprig
+      - mint leaves
+      - mint sprig
     flavors:
       - herbal
       - minty
       - refreshing
-
   basil:
     aliases:
-      - Basil sprig
-      - Basil Sprig
-      - Basil leaves
-      - Basil Leaves
+      - basil leaves
+      - basil sprig
     flavors:
       - herbal
-
   cherry_garnish:
     aliases:
-      - Maraschino cherry
-      - Maraschino Cherry
-      - Brandied cherry
-      - Brandied Cherry
-      - Cherry
-      - Cherries
+      - brandied cherry
+      - cherries
+      - cherry
+      - maraschino cherry
     flavors:
       - fruity
       - sweet
-
   cucumber:
     aliases:
-      - Cucumber slice
-      - Cucumber Slice
-      - Cucumber
+      - cucumber
+      - cucumber slice
     flavors:
       - vegetal
       - refreshing
       - clean
-

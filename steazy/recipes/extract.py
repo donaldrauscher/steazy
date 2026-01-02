@@ -1,7 +1,6 @@
 import os
 import yaml
 import re
-from typing import List
 from docx import Document
 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -95,7 +94,7 @@ def process_chain_result(result):
          base_recipes = [RecipeExtract(**r) for r in result]
     else:
         raise ValueError(f"Unexpected result type: {type(result)}")
-        
+    
     for base in base_recipes:
         # Convert RecipeIngredientExtract to RecipeIngredient
         # RecipeIngredient inherits from RecipeIngredientExtract so we can just dump and load
