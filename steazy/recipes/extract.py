@@ -187,13 +187,6 @@ def extract_recipes(docx_path):
                         print(f"Skipping likely partial recipe with placeholder name: {recipe.name}")
                         continue
 
-                    if recipe.name:
-                        # Auto-tag custom recipes
-                        name_lower = recipe.name.lower()
-                        if any(keyword in name_lower for keyword in ["steve's version", "steve version", "steazy"]):
-                            if "steazy" not in recipe.tags:
-                                recipe.tags.append("steazy")
-
                     # Simple deduplication by name
                     if recipe.name:
                         all_recipes[recipe.name] = recipe

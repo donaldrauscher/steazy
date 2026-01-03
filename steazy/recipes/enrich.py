@@ -221,6 +221,22 @@ def calculate_alcohol_score_task(recipe: Recipe, abv_points_map: Dict[str, float
     
     return round(standard_drinks, 2)
 
+@task
+def auto_tag_recipe_task(recipe: Recipe) -> List[str]:
+    """
+    Applies auto-tags based on recipe metadata (name, ingredients, etc.).
+    Currently tags 'steazy' if keywords are found in the name.
+    """
+    tags = recipe.tags if recipe.tags else []
+    
+    if recipe.name:
+        name_lower = recipe.name.lower()
+        if any(keyword in name_lower for keyword in ["steve's", "steves", "steazy"]):
+            if "steazy" not in tags:
+                tags.append("steazy")
+                
+    return tags
+
 # --- Entrypoint ---
 
 @entrypoint()
@@ -255,6 +271,9 @@ def enrich_recipe_workflow(recipe: Recipe) -> Recipe:
     final_tags = finalize_profile_task(recipe, potential_tags).result()
     
     recipe.flavors = final_tags
+
+    # 5. Auto-tag recipe
+    recipe.tags = auto_tag_recipe_task(recipe).result()
     
     return recipe
 
