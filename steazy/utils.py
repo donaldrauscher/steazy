@@ -1,10 +1,10 @@
 import re
 import yaml
 import glob
-from typing import List, Optional
+from typing import List, Optional, Set
 from fuzzywuzzy import process
 from steazy.config import RECIPES_DIR
-from steazy.models import Recipe
+from steazy.models import Recipe, Ingredient, Flavor
 
 def normalize_recipe_fractions(recipe_dict):
     """Recursively clean up fraction characters in the recipe dict."""
@@ -157,6 +157,81 @@ def find_recipes(query: str, recipes: List[Recipe], limit: int = 5) -> List[Reci
                     break
                     
     return matched_recipes
+
+def get_fuzzy_candidates(term: str, choices: List[str], threshold: int = 80) -> Set[str]:
+    """Returns a set of canonical values that fuzzy match the term."""
+    matches = process.extract(term, choices, limit=10)
+    return {m[0] for m in matches if m[1] >= threshold}
+
+def check_recipe_has_ingredient(recipe: Recipe, search_term: str, candidates: Set[str]) -> bool:
+    """
+    Checks if a recipe contains an ingredient.
+    Matches against canonical candidates first, then falls back to raw substring match.
+    """
+    search_lower = search_term.lower()
+    
+    for ing in recipe.ingredients:
+        # 1. Check Canonical Matches (if any candidates exist)
+        if candidates and ing.ingredient_matches:
+            for match in ing.ingredient_matches:
+                if match.value in candidates:
+                    return True
+                    
+        # 2. Check Raw Name Substring
+        if search_lower in ing.ingredient.lower():
+            return True
+            
+    return False
+
+def check_recipe_has_flavor(recipe: Recipe, candidates: Set[str]) -> bool:
+    """Checks if a recipe matches any of the candidate flavor tags."""
+    if not recipe.flavors or not candidates:
+        return False
+    
+    # Check intersection between recipe flavors and search candidates
+    recipe_flavors = {f.value for f in recipe.flavors}
+    return not candidates.isdisjoint(recipe_flavors)
+
+def filter_recipes(
+    recipes: List[Recipe],
+    include_ingredients: Optional[List[str]] = None,
+    exclude_ingredients: Optional[List[str]] = None,
+    flavor_tags: Optional[List[str]] = None,
+    max_alcohol_score: Optional[float] = None,
+    limit: int = 10
+) -> List[Recipe]:
+    """
+    Filters recipes using fuzzy matching against canonical Ingredient and Flavor enums.
+    """
+    filtered = recipes
+    
+    # Pre-fetch canonical lists for fuzzy matching
+    all_ingredients = [i.value for i in Ingredient]
+    all_flavors = [f.value for f in Flavor]
+
+    # Filter by included ingredients
+    if include_ingredients:
+        for term in include_ingredients:
+            candidates = get_fuzzy_candidates(term, all_ingredients)
+            filtered = [r for r in filtered if check_recipe_has_ingredient(r, term, candidates)]
+
+    # Filter by excluded ingredients
+    if exclude_ingredients:
+        for term in exclude_ingredients:
+            candidates = get_fuzzy_candidates(term, all_ingredients)
+            filtered = [r for r in filtered if not check_recipe_has_ingredient(r, term, candidates)]
+        
+    # Filter by flavor tags
+    if flavor_tags:
+        for term in flavor_tags:
+            candidates = get_fuzzy_candidates(term, all_flavors)
+            filtered = [r for r in filtered if check_recipe_has_flavor(r, candidates)]
+        
+    # Filter by alcohol score
+    if max_alcohol_score is not None:
+        filtered = [r for r in filtered if r.alcohol_score is not None and r.alcohol_score <= max_alcohol_score]
+        
+    return filtered[:limit]
 
 def format_recipe_to_string(recipe: Recipe) -> str:
     """Formats a recipe into a readable string for the user."""

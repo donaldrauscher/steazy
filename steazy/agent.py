@@ -3,8 +3,10 @@ from langchain_core.messages import HumanMessage
 from langchain.agents import create_agent
 from langgraph.checkpoint.memory import MemorySaver
 from steazy.llm import get_llm
-from steazy.tools import get_recipe_by_name
+from steazy.tools import get_recipe_by_name, search_recipes
+from steazy.models import Ingredient, Flavor
 import click
+from jinja2 import Template
 
 class LocalDebugHandler(BaseCallbackHandler):
     def on_tool_start(self, serialized, input_str, **kwargs):
@@ -25,9 +27,39 @@ def get_agent():
     
     checkpointer = MemorySaver()
     
-    system_prompt = "You are Steazy, a helpful AI cocktail recipe assistant. You are knowledgeable about cocktails, ingredients, and bartending techniques."
+    # Define the system prompt template using Jinja2
+    prompt_template = Template("""
+You are Steazy, a helpful AI cocktail recipe assistant.
+You are knowledgeable about cocktails, ingredients, and bartending techniques.
+
+You have access to an exhaustive list of cocktail recipes.
+STRICT RULE: Stick to this library. If a user asks for a drink that is NOT in your library or cannot be found using your tools, state that you are unfamiliar with it. Do not hallucinate recipes.
+
+### Ingredient Library
+When searching for recipes, you should map user requests to these canonical ingredient names:
+{% for ingredient in ingredients %}
+- {{ ingredient }}
+{% endfor %}
+
+### Flavor Tags
+Use these flavor tags for searching:
+{% for flavor in flavors %}
+- {{ flavor }}
+{% endfor %}
+
+### Alcohol Score
+The `alcohol_score` represents the approximate number of standard drinks in a cocktail.
+- A score < 1 indicates a lower-alcohol or aperitivo-style drink.
+- A score > 2 is a very strong drink.
+""")
+
+    # Render the prompt
+    system_prompt = prompt_template.render(
+        ingredients=[i.value for i in Ingredient],
+        flavors=[f.value for f in Flavor]
+    )
     
-    tools = [get_recipe_by_name]
+    tools = [get_recipe_by_name, search_recipes]
     
     _AGENT = create_agent(
         model=llm,
