@@ -2,684 +2,774 @@ version: 1.0
 ingredients:
   gin:
     aliases:
-      - gin
-      - london dry gin
-      - old tom gin
-      - plymouth gin
+    - gin
+    - london dry gin
+    - old tom gin
+    - plymouth gin
     flavors:
-      - botanical
-      - herbal
-      - dry
-      - piney
+    - botanical
+    - herbal
+    - dry
+    - piney
+    abv_points: 1.0
   vodka:
     aliases:
-      - vodka
+    - vodka
     flavors:
-      - neutral
-      - clean
-      - dry
+    - neutral
+    - clean
+    - dry
+    abv_points: 1.0
   white_rum:
     flavors:
-      - clean
-      - lightly_sweet
+    - clean
+    - lightly_sweet
+    abv_points: 1.0
   aged_rum:
     flavors:
-      - caramel
-      - vanilla
-      - molasses
+    - caramel
+    - vanilla
+    - molasses
+    abv_points: 1.0
   bourbon:
     aliases:
-      - bourbon
-      - kentucky bourbon
+    - bourbon
+    - kentucky bourbon
     flavors:
-      - vanilla
-      - caramel
-      - sweet
-      - oak
+    - vanilla
+    - caramel
+    - sweet
+    - oak
+    abv_points: 1.0
   rye:
     aliases:
-      - rye
-      - rye whiskey
-      - rye whisky
+    - rye
+    - rye whiskey
+    - rye whisky
     flavors:
-      - spicy
-      - baking_spice
-      - dry
+    - spicy
+    - baking_spice
+    - dry
+    abv_points: 1.0
   scotch:
     aliases:
-      - blended scotch
-      - scotch
-      - scotch whisky
-      - single malt scotch
+    - blended scotch
+    - scotch
+    - scotch whisky
+    - single malt scotch
     flavors:
-      - malty
-      - earthy
-      - smoky
+    - malty
+    - earthy
+    - smoky
+    abv_points: 1.0
   irish_whiskey:
     aliases:
-      - irish whiskey
+    - irish whiskey
+    abv_points: 1.0
   japanese_whisky:
     aliases:
-      - hibiki
-      - hibiki whiskey
-      - hibiki whisky
-      - japanese whiskey
-      - japanese whisky
+    - hibiki
+    - hibiki whiskey
+    - hibiki whisky
+    - japanese whiskey
+    - japanese whisky
     flavors:
-      - malty
-      - oak
-      - clean
+    - malty
+    - oak
+    - clean
+    abv_points: 1.0
   brandy_cognac:
     aliases:
-      - brandy
-      - cognac
-      - pisco
+    - brandy
+    - cognac
+    - pisco
     flavors:
-      - fruity
-      - oak
-      - rich
+    - fruity
+    - oak
+    - rich
+    abv_points: 1.0
   mezcal:
     aliases:
-      - mezcal
+    - mezcal
     flavors:
-      - smoky
-      - earthy
-      - vegetal
+    - smoky
+    - earthy
+    - vegetal
+    abv_points: 1.0
   tequila_blanco:
     aliases:
-      - blanco tequila
-      - silver tequila
-      - tequila
+    - blanco tequila
+    - silver tequila
+    - tequila
     flavors:
-      - vegetal
-      - peppery
-      - bright
+    - vegetal
+    - peppery
+    - bright
+    abv_points: 1.0
   tequila_reposado:
     aliases:
-      - reposado tequila
+    - reposado tequila
     flavors:
-      - vanilla
-      - oak
-      - peppery
+    - vanilla
+    - oak
+    - peppery
+    abv_points: 1.0
   tequila_anejo:
     aliases:
-      - anejo tequila
-      - añejo tequila
+    - anejo tequila
+    - añejo tequila
+    abv_points: 1.0
   dry_vermouth:
     aliases:
-      - dolin dry
-      - dry vermouth
-      - french vermouth
-      - noilly prat
+    - dolin dry
+    - dry vermouth
+    - french vermouth
+    - noilly prat
     flavors:
-      - herbal
-      - dry
-      - floral
+    - herbal
+    - dry
+    - floral
+    abv_points: 0.4
   sweet_vermouth:
     aliases:
-      - carpano antica
-      - cocchi di torino
-      - italian vermouth
-      - rosso vermouth
-      - sweet vermouth
-      - vermouth rosso
+    - carpano antica
+    - cocchi di torino
+    - italian vermouth
+    - rosso vermouth
+    - sweet vermouth
+    - vermouth rosso
     flavors:
-      - sweet
-      - herbal
-      - caramel
+    - sweet
+    - herbal
+    - caramel
+    abv_points: 0.4
   bianco_vermouth:
     aliases:
-      - bianco vermouth
-      - blanc vermouth
-      - dolin blanc
+    - bianco vermouth
+    - blanc vermouth
+    - dolin blanc
     flavors:
-      - floral
-      - lightly_sweet
-      - herbal
+    - floral
+    - lightly_sweet
+    - herbal
+    abv_points: 0.4
   lillet:
     aliases:
-      - lillet
-      - lillet blanc
+    - lillet
+    - lillet blanc
+    abv_points: 0.4
   cocchi_americano:
     aliases:
-      - cocchi americano
+    - cocchi americano
     flavors:
-      - bitter
-      - herbal
-      - quinine
+    - bitter
+    - herbal
+    - quinine
+    abv_points: 0.4
   kina_lillet:
     aliases:
-      - kina lillet
+    - kina lillet
     flavors:
-      - bitter
-      - herbal
-      - quinine
+    - bitter
+    - herbal
+    - quinine
+    abv_points: 0.4
   dry_sherry:
     aliases:
-      - dry sherry
-      - fino sherry
-      - manzanilla sherry
+    - dry sherry
+    - fino sherry
+    - manzanilla sherry
     flavors:
-      - dry
-      - earthy
+    - dry
+    - earthy
+    abv_points: 0.4
   marsala:
     aliases:
-      - marsala
-      - marsala wine
+    - marsala
+    - marsala wine
     flavors:
-      - sweet
-      - rich
+    - sweet
+    - rich
+    abv_points: 0.4
   campari:
     aliases:
-      - campari
+    - campari
     flavors:
-      - bitter
-      - orange
-      - aperitivo
-      - herbal
+    - bitter
+    - orange
+    - aperitivo
+    - herbal
+    abv_points: 0.6
   aperol:
     aliases:
-      - aperol
+    - aperol
     flavors:
-      - bitter
-      - orange
-      - aperitivo
-      - herbal
+    - bitter
+    - orange
+    - aperitivo
+    - herbal
+    abv_points: 0.4
   select:
     aliases:
-      - select
+    - select
     flavors:
-      - bitter
-      - orange
-      - aperitivo
-      - herbal
+    - bitter
+    - orange
+    - aperitivo
+    - herbal
+    abv_points: 0.4
   cappelletti:
     aliases:
-      - cappelletti
+    - cappelletti
     flavors:
-      - bitter
-      - orange
-      - aperitivo
-      - herbal
+    - bitter
+    - orange
+    - aperitivo
+    - herbal
+    abv_points: 0.4
   gran_classico:
     aliases:
-      - gran classico
+    - gran classico
     flavors:
-      - bitter
-      - orange
-      - aperitivo
-      - herbal
+    - bitter
+    - orange
+    - aperitivo
+    - herbal
+    abv_points: 0.6
   amaro_nonino:
     aliases:
-      - amaro nonino
+    - amaro nonino
     flavors:
-      - bitter
-      - herbal
-      - citrus
-      - orange
+    - bitter
+    - herbal
+    - citrus
+    - orange
+    abv_points: 0.6
   montenegro:
     aliases:
-      - montenegro
+    - montenegro
     flavors:
-      - bitter
-      - herbal
-      - citrus
-      - orange
+    - bitter
+    - herbal
+    - citrus
+    - orange
+    abv_points: 0.6
   amaro_lucano:
     aliases:
-      - amaro lucano
+    - amaro lucano
     flavors:
-      - bitter
-      - herbal
-      - citrus
-      - orange
+    - bitter
+    - herbal
+    - citrus
+    - orange
+    abv_points: 0.6
   amaro_meletti:
     aliases:
-      - amaro meletti
+    - amaro meletti
     flavors:
-      - bitter
-      - herbal
-      - citrus
-      - orange
+    - bitter
+    - herbal
+    - citrus
+    - orange
+    abv_points: 0.6
   averna:
     aliases:
-      - averna
+    - averna
     flavors:
-      - bitter
-      - herbal
-      - caramel
-      - earthy
+    - bitter
+    - herbal
+    - caramel
+    - earthy
+    abv_points: 0.6
   ramazzotti:
     aliases:
-      - ramazzotti
+    - ramazzotti
     flavors:
-      - bitter
-      - herbal
-      - caramel
-      - earthy
+    - bitter
+    - herbal
+    - caramel
+    - earthy
+    abv_points: 0.6
   cynar:
     aliases:
-      - cynar
+    - cynar
     flavors:
-      - bitter
-      - herbal
-      - caramel
-      - earthy
+    - bitter
+    - herbal
+    - caramel
+    - earthy
+    abv_points: 0.6
   braulio:
     aliases:
-      - braulio
+    - braulio
     flavors:
-      - bitter
-      - herbal
-      - caramel
-      - earthy
+    - bitter
+    - herbal
+    - caramel
+    - earthy
+    abv_points: 0.6
   fernet:
     aliases:
-      - fernet
+    - fernet
     flavors:
-      - bitter
-      - herbal
-      - piney
-      - minty
+    - bitter
+    - herbal
+    - piney
+    - minty
+    abv_points: 1.0
   fernet_branca:
     aliases:
-      - fernet branca
-      - fernet-branca
+    - fernet branca
+    - fernet-branca
     flavors:
-      - bitter
-      - herbal
-      - piney
-      - minty
+    - bitter
+    - herbal
+    - piney
+    - minty
+    abv_points: 1.0
   branca_menta:
     aliases:
-      - branca menta
+    - branca menta
     flavors:
-      - bitter
-      - herbal
-      - piney
-      - minty
+    - bitter
+    - herbal
+    - piney
+    - minty
+    abv_points: 1.0
   genepy:
     aliases:
-      - genepy
+    - genepy
     flavors:
-      - bitter
-      - herbal
-      - piney
-      - minty
+    - bitter
+    - herbal
+    - piney
+    - minty
+    abv_points: 1.0
   amaretto:
     aliases:
-      - amaretto
+    - amaretto
     flavors:
-      - sweet
-      - nutty
+    - sweet
+    - nutty
+    abv_points: 0.6
   cherry_liqueur:
     aliases:
-      - cherry heering
-      - cherry liqueur
-      - heering
+    - cherry heering
+    - cherry liqueur
+    - heering
     flavors:
-      - fruity
-      - sweet
+    - fruity
+    - sweet
+    abv_points: 0.6
   cointreau:
     aliases:
-      - cointreau
+    - cointreau
     flavors:
-      - sweet
-      - orange
-      - citrus
+    - sweet
+    - orange
+    - citrus
+    abv_points: 1.0
   dry_curacao:
     aliases:
-      - curacao
-      - curaçao
-      - dry curacao
+    - curacao
+    - curaçao
+    - dry curacao
     flavors:
-      - sweet
-      - orange
-      - citrus
+    - sweet
+    - orange
+    - citrus
+    abv_points: 1.0
   triple_sec:
     aliases:
-      - triple sec
+    - triple sec
     flavors:
-      - sweet
-      - orange
-      - citrus
+    - sweet
+    - orange
+    - citrus
+    abv_points: 1.0
   grand_marnier:
     aliases:
-      - grand marnier
+    - grand marnier
     flavors:
-      - sweet
-      - orange
-      - citrus
+    - sweet
+    - orange
+    - citrus
+    abv_points: 1.0
   coffee_liqueur:
     aliases:
-      - coffee liqueur
-      - kahlua
+    - coffee liqueur
+    - kahlua
     flavors:
-      - sweet
-      - coffee
-      - bitter
+    - sweet
+    - coffee
+    - bitter
+    abv_points: 0.6
   chartreuse_green:
     aliases:
-      - green chartreuse
+    - green chartreuse
     flavors:
-      - herbal
-      - sweet
-      - complex
+    - herbal
+    - sweet
+    - complex
+    abv_points: 1.0
   chartreuse_yellow:
     aliases:
-      - yellow chartreuse
+    - yellow chartreuse
     flavors:
-      - herbal
-      - sweet
-      - complex
+    - herbal
+    - sweet
+    - complex
+    abv_points: 1.0
   benedictine:
     aliases:
-      - benedictine
+    - benedictine
     flavors:
-      - herbal
-      - sweet
-      - complex
+    - herbal
+    - sweet
+    - complex
+    abv_points: 1.0
   elderflower_liqueur:
     aliases:
-      - st-germain
+    - st-germain
     flavors:
-      - herbal
-      - sweet
-      - complex
+    - herbal
+    - sweet
+    - complex
+    abv_points: 0.6
   maraschino:
     aliases:
-      - luxardo maraschino
-      - maraschino
+    - luxardo maraschino
+    - maraschino
+    abv_points: 0.6
   cream_liqueur:
     flavors:
-      - sweet
-      - rich
-      - creamy
+    - sweet
+    - rich
+    - creamy
+    abv_points: 0.6
   suze:
     aliases:
-      - gentian liqueur
-      - suze
+    - gentian liqueur
+    - suze
     flavors:
-      - bitter
-      - herbal
-      - earthy
+    - bitter
+    - herbal
+    - earthy
+    abv_points: 0.4
   absinthe:
     aliases:
-      - absinth
-      - absinthe
-      - herbsaint
-      - pernod
+    - absinth
+    - absinthe
+    - herbsaint
+    - pernod
     flavors:
-      - anise
-      - herbal
-      - licorice
+    - anise
+    - herbal
+    - licorice
+    abv_points: 1.0
   simple_syrup:
     aliases:
-      - 1:1 syrup
-      - rich simple syrup
-      - simple syrup
-      - sugar syrup
+    - 1:1 syrup
+    - rich simple syrup
+    - simple syrup
+    - sugar syrup
     flavors:
-      - sweet
+    - sweet
+    abv_points: 0.0
   demerara_syrup:
     aliases:
-      - demerara sugar syrup
-      - demerara syrup
+    - demerara sugar syrup
+    - demerara syrup
     flavors:
-      - sweet
-      - caramel
-      - molasses
+    - sweet
+    - caramel
+    - molasses
+    abv_points: 0.0
   honey_syrup:
     aliases:
-      - honey simple syrup
+    - honey simple syrup
     flavors:
-      - sweet
-      - honey
-      - floral
+    - sweet
+    - honey
+    - floral
+    abv_points: 0.0
   honey:
     flavors:
-      - sweet
-      - honey
-      - floral
+    - sweet
+    - honey
+    - floral
+    abv_points: 0.0
   maple_syrup:
     aliases:
-      - maple syrup
+    - maple syrup
     flavors:
-      - sweet
-      - caramel
-      - earthy
+    - sweet
+    - caramel
+    - earthy
+    abv_points: 0.0
   orgeat:
     aliases:
-      - almond syrup
-      - orgeat
+    - almond syrup
+    - orgeat
     flavors:
-      - sweet
-      - nutty
-      - floral
+    - sweet
+    - nutty
+    - floral
+    abv_points: 0.0
   grenadine:
     aliases:
-      - grenadine
+    - grenadine
+    abv_points: 0.0
   ginger_syrup:
     aliases:
-      - ginger syrup
+    - ginger syrup
     flavors:
-      - spicy
-      - sweet
+    - spicy
+    - sweet
+    abv_points: 0.0
   lemon_juice:
     aliases:
-      - fresh lemon juice
-      - lemon juice
+    - fresh lemon juice
+    - lemon juice
     flavors:
-      - sour
-      - citrus
-      - lemon
-      - bright
+    - sour
+    - citrus
+    - lemon
+    - bright
+    abv_points: 0.0
   lime_juice:
     aliases:
-      - fresh lime juice
-      - lime juice
+    - fresh lime juice
+    - lime juice
     flavors:
-      - sour
-      - citrus
-      - lime
-      - bright
+    - sour
+    - citrus
+    - lime
+    - bright
+    abv_points: 0.0
   orange_juice:
     aliases:
-      - fresh orange juice
-      - orange juice
+    - fresh orange juice
+    - orange juice
     flavors:
-      - citrus
-      - orange
-      - sweet
+    - citrus
+    - orange
+    - sweet
+    abv_points: 0.0
   grapefruit_juice:
     aliases:
-      - fresh grapefruit juice
-      - grapefruit juice
+    - fresh grapefruit juice
+    - grapefruit juice
     flavors:
-      - citrus
-      - grapefruit
-      - bitter
+    - citrus
+    - grapefruit
+    - bitter
+    abv_points: 0.0
   pineapple_juice:
     aliases:
-      - fresh pineapple juice
-      - pineapple juice
+    - fresh pineapple juice
+    - pineapple juice
     flavors:
-      - tropical
-      - sweet
-      - bright
+    - tropical
+    - sweet
+    - bright
+    abv_points: 0.0
   cranberry_juice:
     aliases:
-      - cranberry juice
-      - straight cranberry juice
+    - cranberry juice
+    - straight cranberry juice
     flavors:
-      - fruity
-      - berry
-      - sour
-      - bright
+    - fruity
+    - berry
+    - sour
+    - bright
+    abv_points: 0.0
   aromatic_bitters:
     aliases:
-      - angostura bitters
-      - aromatic bitters
+    - angostura bitters
+    - aromatic bitters
     flavors:
-      - bitter
-      - baking_spice
-      - herbal
+    - bitter
+    - baking_spice
+    - herbal
+    abv_points: 1.0
   orange_bitters:
     aliases:
-      - orange bitters
-      - regans orange bitters
+    - orange bitters
+    - regans orange bitters
     flavors:
-      - bitter
-      - orange
-      - citrus
+    - bitter
+    - orange
+    - citrus
+    abv_points: 1.0
   peychauds_bitters:
     aliases:
-      - peychaud bitters
-      - peychaud's bitters
-      - peychauds bitters
+    - peychaud bitters
+    - peychaud's bitters
+    - peychauds bitters
     flavors:
-      - bitter
-      - herbal
+    - bitter
+    - herbal
+    abv_points: 1.0
   orange_flower_water:
     aliases:
-      - orange blossom water
-      - orange flower water
+    - orange blossom water
+    - orange flower water
     flavors:
-      - floral
-      - citrus
+    - floral
+    - citrus
+    abv_points: 0.0
   saline:
     aliases:
-      - saline
-      - salt solution
+    - saline
+    - salt solution
     flavors:
-      - salty
+    - salty
+    abv_points: 0.0
   olive_brine:
     aliases:
-      - olive brine
+    - olive brine
     flavors:
-      - salty
-      - savory
-      - umami
+    - salty
+    - savory
+    - umami
+    abv_points: 0.0
   egg_white:
     flavors:
-      - creamy
-      - round
+    - creamy
+    - round
+    abv_points: 0.0
   cream:
     flavors:
-      - rich
-      - creamy
+    - rich
+    - creamy
+    abv_points: 0.0
   soda:
     flavors:
-      - refreshing
-      - light
+    - refreshing
+    - light
     aliases:
-      - club soda
-      - soda water
+    - club soda
+    - soda water
+    abv_points: 0.0
   tonic:
     aliases:
-      - tonic
-      - tonic water
+    - tonic
+    - tonic water
     flavors:
-      - bitter
-      - refreshing
-      - light
+    - bitter
+    - refreshing
+    - light
+    abv_points: 0.0
   ginger_beer:
     aliases:
-      - ginger beer
+    - ginger beer
     flavors:
-      - spicy
-      - sweet
-      - refreshing
+    - spicy
+    - sweet
+    - refreshing
+    abv_points: 0.0
   water:
     aliases:
-      - chilled water
-      - water
+    - chilled water
+    - water
     flavors:
-      - clean
-      - neutral
-      - light
+    - clean
+    - neutral
+    - light
+    abv_points: 0.0
   red_wine:
     aliases:
-      - red wine
+    - red wine
     flavors:
-      - fruity
-      - earthy
-      - dry
+    - fruity
+    - earthy
+    - dry
+    abv_points: 0.4
   sparkling_wine:
     aliases:
-      - cava
-      - champagne
-      - prosecco
-      - sparkling wine
+    - cava
+    - champagne
+    - prosecco
+    - sparkling wine
     flavors:
-      - bright
-      - refreshing
-      - dry
+    - bright
+    - refreshing
+    - dry
+    abv_points: 0.4
   olive_garnish:
     aliases:
-      - green olive
-      - green olives
-      - olive
-      - olives
+    - green olive
+    - green olives
+    - olive
+    - olives
     flavors:
-      - salty
-      - savory
-      - umami
+    - salty
+    - savory
+    - umami
+    abv_points: 0.0
   lemon_garnish:
     aliases:
-      - lemon twist
-      - lemon wedge
+    - lemon twist
+    - lemon wedge
     flavors:
-      - citrus
-      - lemon
-      - bright
+    - citrus
+    - lemon
+    - bright
+    abv_points: 0.0
   lime_garnish:
     aliases:
-      - dehydrated lime wheel
-      - lime wedge
-      - lime wheel
+    - dehydrated lime wheel
+    - lime wedge
+    - lime wheel
     flavors:
-      - citrus
-      - lime
-      - bright
+    - citrus
+    - lime
+    - bright
+    abv_points: 0.0
   orange_garnish:
     aliases:
-      - orange peel
-      - orange peel (flamed)
-      - orange twist
-      - orange wedge
+    - orange peel
+    - orange peel (flamed)
+    - orange twist
+    - orange wedge
     flavors:
-      - citrus
-      - orange
-      - bright
+    - citrus
+    - orange
+    - bright
+    abv_points: 0.0
   mint:
     aliases:
-      - mint leaves
-      - mint sprig
+    - mint leaves
+    - mint sprig
     flavors:
-      - herbal
-      - minty
-      - refreshing
+    - herbal
+    - minty
+    - refreshing
+    abv_points: 0.0
   basil:
     aliases:
-      - basil leaves
-      - basil sprig
+    - basil leaves
+    - basil sprig
     flavors:
-      - herbal
+    - herbal
+    abv_points: 0.0
   cherry_garnish:
     aliases:
-      - brandied cherry
-      - cherries
-      - cherry
-      - maraschino cherry
+    - brandied cherry
+    - cherries
+    - cherry
+    - maraschino cherry
     flavors:
-      - fruity
-      - sweet
+    - fruity
+    - sweet
+    abv_points: 0.0
   cucumber:
     aliases:
-      - cucumber
-      - cucumber slice
+    - cucumber
+    - cucumber slice
     flavors:
-      - vegetal
-      - refreshing
-      - clean
+    - vegetal
+    - refreshing
+    - clean
+    abv_points: 0.0

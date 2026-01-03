@@ -11,6 +11,7 @@ from steazy.models import Recipe, IngredientMatch, FinalFlavorProfile, Ingredien
 from steazy.recipes.extract import save_recipe_to_yaml
 from steazy.llm import get_llm
 from steazy.config import RECIPES_DIR, INGREDIENTS_PATH
+from steazy.utils import convert_to_oz
 
 # --- Data Loading Helpers ---
 
@@ -32,6 +33,11 @@ def load_ingredient_flavor_mapping() -> Dict[str, List[str]]:
     """Returns {canonical_key: [flavors]}"""
     data = load_ingredients_data()
     return {k: v.get('flavors', []) for k, v in data.items()}
+
+def load_ingredient_abv_points() -> Dict[str, float]:
+    """Returns {canonical_key: points}"""
+    data = load_ingredients_data()
+    return {k: float(v.get('abv_points', 0.0)) for k, v in data.items()}
 
 def load_recipe_from_yaml(filepath) -> Recipe:
     with open(filepath, 'r') as f:
@@ -178,6 +184,43 @@ def finalize_profile_task(recipe: Recipe, potential_tags: List[Flavor]) -> List[
         print(f"Error finalizing profile with structured output: {e}")
         return potential_tags # Fallback
 
+@task
+def calculate_alcohol_score_task(recipe: Recipe, abv_points_map: Dict[str, float]) -> Optional[float]:
+    """
+    Calculates the alcohol score in 'Standard Drinks'.
+    1 Standard Drink = 1.5 oz of 40% Spirit (1.0 points).
+    """
+    total_effective_oz = 0.0
+    
+    for ing in recipe.ingredients:
+        # 1. Determine volume in oz
+        if not ing.quantity or not ing.unit:
+            continue
+            
+        try:
+            qty_float = float(ing.quantity)
+        except (ValueError, TypeError):
+            continue
+            
+        vol_oz = convert_to_oz(qty_float, ing.unit)
+        if vol_oz is None:
+            continue
+            
+        # 2. Determine points (ABV Multiplier)
+        points = 0.0
+        if ing.ingredient_matches:
+            # Use points from the first match
+            first_match = ing.ingredient_matches[0]
+            key_str = first_match.value if hasattr(first_match, 'value') else str(first_match)
+            points = float(abv_points_map.get(key_str, 0.0))
+            
+        total_effective_oz += vol_oz * points
+        
+    # Normalize to Standard Drinks (1.5 oz spirit = 1 Drink)
+    standard_drinks = total_effective_oz / 1.5
+    
+    return round(standard_drinks, 2)
+
 # --- Entrypoint ---
 
 @entrypoint()
@@ -188,6 +231,7 @@ def enrich_recipe_workflow(recipe: Recipe) -> Recipe:
     """
     # 0. Load static data
     flavor_mapping = load_ingredient_flavor_mapping()
+    abv_points_map = load_ingredient_abv_points()
 
     # 1. Match ingredients to canonical keys
     matches = match_ingredients_task(recipe).result()
@@ -200,6 +244,10 @@ def enrich_recipe_workflow(recipe: Recipe) -> Recipe:
             # Log warning if no match found
             print(f"Warning: No canonical match found for ingredient '{ing.ingredient}' in recipe '{recipe.name}'")
     
+    # 2. Calculate alcohol score
+    score = calculate_alcohol_score_task(recipe, abv_points_map).result()
+    recipe.alcohol_score = score
+
     # 3. Aggregate potential flavors
     potential_tags = aggregate_flavors_task(recipe, flavor_mapping).result()
     
@@ -272,6 +320,7 @@ def process_library_enrichment(target_name: Optional[str] = None):
 def _clear_enrichment_from_recipe_dict(data: Dict[str, Any]) -> bool:
     """Removes enrichment fields from recipe dict in-place. Returns True if changed."""
     changed = data.pop('flavors', None) is not None
+    changed |= (data.pop('alcohol_score', None) is not None)
     
     for ing in [i for i in data.get('ingredients', []) if isinstance(i, dict)]:
         changed |= (ing.pop('ingredient_match', None) is not None)

@@ -221,6 +221,7 @@ class Recipe(RecipeExtract):
     ingredients: List[RecipeIngredient] = Field(description="List of ingredients in the cocktail")
     tags: Optional[List[str]] = Field(default_factory=list, description="Tags for filtering, e.g. 'steazy'")
     flavors: Optional[List[Flavor]] = Field(default_factory=list, description="Canonical flavor profile tags for the cocktail")
+    alcohol_score: Optional[float] = Field(default=None, description="Estimated alcohol score based on volume and ingredients.")
 
 class RecipeList(BaseModel):
     recipes: List[Recipe] = Field(description="List of extracted cocktail recipes")

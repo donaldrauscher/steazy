@@ -79,6 +79,45 @@ def to_float(value):
     except ValueError:
         return value # Return original string if not parseable
 
+def convert_to_oz(quantity: float, unit: str) -> Optional[float]:
+    """
+    Converts a given quantity and unit to ounces (oz).
+    Returns None if the unit is unknown.
+    """
+    if unit is None:
+        return None
+        
+    unit = unit.lower().strip().rstrip('s.') # Normalize: remove 's', '.', etc.
+    
+    if unit in ['oz', 'ounce', 'fluid ounce']:
+        return quantity
+    elif unit in ['ml', 'milliliter']:
+        return quantity * 0.033814
+    elif unit in ['cl', 'centiliter']:
+        return quantity * 0.33814
+    elif unit in ['l', 'liter', 'litre']:
+        return quantity * 33.814
+    elif unit in ['tsp', 'teaspoon']:
+        return quantity * 0.16667 # 1/6 oz
+    elif unit in ['tbsp', 'tablespoon']:
+        return quantity * 0.5
+    elif unit in ['barspoon', 'bsp']:
+        return quantity * 0.125 # Approx 1/8 oz
+    elif unit in ['dash']:
+        return quantity * 0.03125 # 1/32 oz
+    elif unit in ['drop']:
+        return quantity * 0.00169 # very rough approx
+    elif unit in ['cup']:
+        return quantity * 8.0
+    elif unit in ['pint', 'pt']:
+        return quantity * 16.0
+    elif unit in ['quart', 'qt']:
+        return quantity * 32.0
+    elif unit in ['gal', 'gallon']:
+        return quantity * 128.0
+    
+    return None
+
 def load_all_recipes() -> List[Recipe]:
     """Loads all recipes from YAML files in the recipes directory."""
     recipes = []
