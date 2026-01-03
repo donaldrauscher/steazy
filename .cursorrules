@@ -1,8 +1,6 @@
-You should always look for a .cursorrules file in the root of the workspace. This file contains rules and instructions for you to follow.
+We are using `uv` for Python environment management. If you need to add packages, use `uv add`. If you need to run a Python script or use the `steazy` CLI, use `uv run`. To run unit tests, do `uv run pytest`.
 
-If you are asked to "add a rule to the .cursorrules document", you should read the .cursorrules file first, and then append the new rule to the end of the file.
-
-When writing or modifying prompt templates for LLMs:
+When writing prompt templates for LLMs:
 - Always use Jinja2 formatting within the prompt template for variable insertion and logic (loops, conditionals).
 - Do NOT construct strings using Python's f-strings or concatenation outside the template and then insert them.
 - Keep the logic for constructing the prompt text INSIDE the template string itself.

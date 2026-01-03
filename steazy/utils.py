@@ -158,74 +158,87 @@ def find_recipes(query: str, recipes: List[Recipe], limit: int = 5) -> List[Reci
                     
     return matched_recipes
 
-def get_fuzzy_candidates(term: str, choices: List[str], threshold: int = 80) -> Set[str]:
-    """Returns a set of canonical values that fuzzy match the term."""
-    matches = process.extract(term, choices, limit=10)
-    return {m[0] for m in matches if m[1] >= threshold}
-
-def check_recipe_has_ingredient(recipe: Recipe, search_term: str, candidates: Set[str]) -> bool:
+def resolve_ingredients(terms: List[str], threshold: int = 80) -> List[Ingredient]:
     """
-    Checks if a recipe contains an ingredient.
-    Matches against canonical candidates first, then falls back to raw substring match.
+    Resolves a list of string terms to Ingredient enums using fuzzy matching.
+    Returns the best match for each term.
     """
-    search_lower = search_term.lower()
+    if not terms:
+        return []
     
-    for ing in recipe.ingredients:
-        # 1. Check Canonical Matches (if any candidates exist)
-        if candidates and ing.ingredient_matches:
-            for match in ing.ingredient_matches:
-                if match.value in candidates:
-                    return True
-                    
-        # 2. Check Raw Name Substring
-        if search_lower in ing.ingredient.lower():
-            return True
+    resolved = []
+    all_choices = [i.value for i in Ingredient]
+    
+    for term in terms:
+        result = process.extractOne(term, all_choices)
+        if result and result[1] >= threshold:
+            resolved.append(Ingredient(result[0]))
             
-    return False
+    return resolved
 
-def check_recipe_has_flavor(recipe: Recipe, candidates: Set[str]) -> bool:
-    """Checks if a recipe matches any of the candidate flavor tags."""
-    if not recipe.flavors or not candidates:
-        return False
+def resolve_flavors(terms: List[str], threshold: int = 80) -> List[Flavor]:
+    """
+    Resolves a list of string terms to Flavor enums using fuzzy matching.
+    Returns the best match for each term.
+    """
+    if not terms:
+        return []
+        
+    resolved = []
+    all_choices = [f.value for f in Flavor]
     
-    # Check intersection between recipe flavors and search candidates
-    recipe_flavors = {f.value for f in recipe.flavors}
-    return not candidates.isdisjoint(recipe_flavors)
+    for term in terms:
+        result = process.extractOne(term, all_choices)
+        if result and result[1] >= threshold:
+            resolved.append(Flavor(result[0]))
+            
+    return resolved
 
 def filter_recipes(
     recipes: List[Recipe],
-    include_ingredients: Optional[List[str]] = None,
-    exclude_ingredients: Optional[List[str]] = None,
-    flavor_tags: Optional[List[str]] = None,
+    include_ingredients: Optional[List[Ingredient]] = None,
+    exclude_ingredients: Optional[List[Ingredient]] = None,
+    flavor_tags: Optional[List[Flavor]] = None,
     max_alcohol_score: Optional[float] = None,
     limit: int = 10
 ) -> List[Recipe]:
     """
-    Filters recipes using fuzzy matching against canonical Ingredient and Flavor enums.
+    Filters recipes using strict Ingredient and Flavor enums.
     """
     filtered = recipes
     
-    # Pre-fetch canonical lists for fuzzy matching
-    all_ingredients = [i.value for i in Ingredient]
-    all_flavors = [f.value for f in Flavor]
-
     # Filter by included ingredients
     if include_ingredients:
-        for term in include_ingredients:
-            candidates = get_fuzzy_candidates(term, all_ingredients)
-            filtered = [r for r in filtered if check_recipe_has_ingredient(r, term, candidates)]
+        for target_ing in include_ingredients:
+            filtered = [
+                r for r in filtered 
+                if any(
+                    target_ing == ing.ingredient or 
+                    (ing.ingredient_matches and target_ing in ing.ingredient_matches)
+                    for ing in r.ingredients
+                )
+            ]
 
     # Filter by excluded ingredients
     if exclude_ingredients:
-        for term in exclude_ingredients:
-            candidates = get_fuzzy_candidates(term, all_ingredients)
-            filtered = [r for r in filtered if not check_recipe_has_ingredient(r, term, candidates)]
+        for target_ing in exclude_ingredients:
+            filtered = [
+                r for r in filtered 
+                if not any(
+                    target_ing == ing.ingredient or 
+                    (ing.ingredient_matches and target_ing in ing.ingredient_matches)
+                    for ing in r.ingredients
+                )
+            ]
         
     # Filter by flavor tags
     if flavor_tags:
-        for term in flavor_tags:
-            candidates = get_fuzzy_candidates(term, all_flavors)
-            filtered = [r for r in filtered if check_recipe_has_flavor(r, candidates)]
+        # Recipe must match ALL requested flavor tags
+        target_flavors = set(flavor_tags)
+        filtered = [
+            r for r in filtered 
+            if r.flavors and target_flavors.issubset({f for f in r.flavors})
+        ]
         
     # Filter by alcohol score
     if max_alcohol_score is not None:

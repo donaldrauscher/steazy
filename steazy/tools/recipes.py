@@ -1,6 +1,13 @@
 from typing import List, Optional
 from langchain_core.tools import tool
-from steazy.utils import load_all_recipes, find_recipes, format_recipe_to_string, filter_recipes
+from steazy.utils import (
+    format_recipe_to_string, 
+    load_all_recipes, 
+    find_recipes,
+    filter_recipes,
+    resolve_ingredients,
+    resolve_flavors
+)
 
 @tool
 def get_recipe_by_name(name: str) -> str:
@@ -54,11 +61,17 @@ def search_recipes(
         Full details of matching recipes.
     """
     recipes = load_all_recipes()
+
+    # Resolve strings to Enums
+    resolved_include = resolve_ingredients(include_ingredients) if include_ingredients else None
+    resolved_exclude = resolve_ingredients(exclude_ingredients) if exclude_ingredients else None
+    resolved_flavors = resolve_flavors(flavor_tags) if flavor_tags else None
+
     results = filter_recipes(
         recipes, 
-        include_ingredients=include_ingredients,
-        exclude_ingredients=exclude_ingredients,
-        flavor_tags=flavor_tags,
+        include_ingredients=resolved_include,
+        exclude_ingredients=resolved_exclude,
+        flavor_tags=resolved_flavors,
         max_alcohol_score=max_alcohol_score,
         limit=limit
     )
