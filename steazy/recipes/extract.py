@@ -45,11 +45,25 @@ def save_recipe_to_yaml(recipe: Recipe, output_dir=RECIPES_DIR):
         yaml.dump(recipe_dict, f, sort_keys=False, allow_unicode=True)
     print(f"Saved {recipe_dict['name']} to {filename}")
 
-def create_extraction_chain(llm, system_prompt):
+def create_extraction_chain(llm):
     """
     Creates an extraction chain that uses .with_structured_output if available,
     otherwise falls back to PydanticOutputParser with partialed instructions.
     """
+    # Updated prompt instructions to be more explicit about garnishes, dashes, and optional ingredients
+    system_prompt = """You are a data extraction assistant. Extract cocktail recipes from the provided text into the requested JSON format.
+    
+    CRITICAL: Only extract recipes where the name is explicitly present in the text. If you find a recipe fragment without a title/name, DO NOT extract it and DO NOT invent a name.
+
+    Pay special attention to ingredient quantities and units:
+    - For garnishes (like "cherry", "twist", "olive") that don't have a specific quantity, set quantity to "1" and unit to "garnish".
+    - For ingredients measured in "dashes" (e.g. "2 dashes bitters"), set quantity to the number (2) and unit to "dash".
+    - Ensure all fractions are preserved as strings or converted to decimals.
+    - Check if an ingredient is marked as optional (e.g. "optional egg white", "egg white (optional)") and set the 'optional' field to true.
+    
+    {format_instructions}
+    """
+
     try:
         # Check if we can inject system instructions into with_structured_output
         structured_llm = llm.with_structured_output(RecipeListExtract)
@@ -144,18 +158,7 @@ def extract_recipes(docx_path):
     # Setup LCEL chain
     llm = get_llm()
     
-    # Updated prompt instructions to be more explicit about garnishes and dashes
-    system_prompt = """You are a data extraction assistant. Extract cocktail recipes from the provided text into the requested JSON format.
-    
-    Pay special attention to ingredient quantities and units:
-    - For garnishes (like "cherry", "twist", "olive") that don't have a specific quantity, set quantity to "1" and unit to "garnish".
-    - For ingredients measured in "dashes" (e.g. "2 dashes bitters"), set quantity to the number (2) and unit to "dash".
-    - Ensure all fractions are preserved as strings or converted to decimals.
-    
-    {format_instructions}
-    """
-
-    chain = create_extraction_chain(llm, system_prompt)
+    chain = create_extraction_chain(llm)
 
     all_recipes = {} # Use dict for deduplication by name
     
@@ -175,6 +178,15 @@ def extract_recipes(docx_path):
                 print(f"Found {len(recipes)} recipes in chunk {i+1}.")
                 
                 for recipe in recipes:
+                    if not recipe.name:
+                        continue
+
+                    # Filter out generic/placeholder names often generated from partial chunks
+                    bad_names = ["unnamed", "unamed", "unknown", "untitled", "cocktail recipe"]
+                    if any(bad in recipe.name.lower() for bad in bad_names):
+                        print(f"Skipping likely partial recipe with placeholder name: {recipe.name}")
+                        continue
+
                     if recipe.name:
                         # Auto-tag custom recipes
                         name_lower = recipe.name.lower()

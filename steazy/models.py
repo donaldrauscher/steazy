@@ -199,6 +199,7 @@ class RecipeIngredientExtract(BaseModel):
     ingredient: str = Field(description="The original text name of the ingredient")
     quantity: Optional[Union[str, float]] = Field(default=None, description="The numeric amount (e.g., 2, 1.5) or fraction string (e.g., '1/2'). For garnishes like 'cherry' or 'twist' without a specified quantity, default to 1. For dashes, this should be the number of dashes.")
     unit: Optional[str] = Field(default=None, description="The unit of measurement (e.g., 'oz', 'dash', 'tsp'). Use 'garnish' for items like cherries or twists if no other unit applies. If the original text is '2 dashes', quantity is 2 and unit is 'dash'.")
+    optional: bool = Field(default=False, description="Whether this ingredient is optional (e.g., 'optional egg white')")
 
 class RecipeExtract(BaseModel):
     name: str = Field(description="The name of the cocktail")
