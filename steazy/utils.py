@@ -3,8 +3,8 @@ import yaml
 import glob
 from typing import List, Optional, Set
 from fuzzywuzzy import process
-from steazy.config import RECIPES_DIR
-from steazy.models import Recipe, Ingredient, Flavor
+from steazy.config import RECIPES_DIR, INVENTORY_PATH
+from steazy.models import Recipe, Ingredient, Flavor, BarInventory
 
 def normalize_recipe_fractions(recipe_dict):
     """Recursively clean up fraction characters in the recipe dict."""
@@ -273,3 +273,27 @@ def format_recipe_to_string(recipe: Recipe) -> str:
     lines.append(recipe.prep)
     
     return "\n".join(lines)
+
+def load_bar_inventory() -> BarInventory:
+    """Loads the bar inventory from disk."""
+    ingredients = []
+    if INVENTORY_PATH.exists():
+        with open(INVENTORY_PATH, "r") as f:
+            data = yaml.safe_load(f)
+            if data and "ingredients" in data:
+                # Convert string values back to Ingredient enum
+                for ing_str in data["ingredients"]:
+                    try:
+                        ingredients.append(Ingredient(ing_str))
+                    except ValueError:
+                        continue # Skip invalid ingredients
+    return BarInventory(ingredients=ingredients)
+
+def save_bar_inventory(inventory: BarInventory) -> None:
+    """Saves the bar inventory to disk."""
+    with open(INVENTORY_PATH, "w") as f:
+        # Convert Ingredient enum to list of strings
+        data = {
+            "ingredients": [i.value for i in inventory.ingredients]
+        }
+        yaml.dump(data, f)

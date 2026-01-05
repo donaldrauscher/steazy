@@ -1,5 +1,7 @@
 from typing import List, Optional
-from langchain_core.tools import tool
+
+from langchain.tools import tool, ToolRuntime
+
 from steazy.utils import (
     format_recipe_to_string, 
     load_all_recipes, 
@@ -8,9 +10,10 @@ from steazy.utils import (
     resolve_ingredients,
     resolve_flavors
 )
+from steazy.models import BarInventory
 
 @tool
-def get_recipe_by_name(name: str) -> str:
+def get_recipe_by_name(name: str, runtime: ToolRuntime) -> str:
     """
     Look up a cocktail recipe by name.
     
@@ -20,6 +23,12 @@ def get_recipe_by_name(name: str) -> str:
     Returns:
         A formatted string containing the recipe ingredients and instructions, or a list of options if multiple are found.
     """
+
+    # note: this is how to get the ingredients in the bar
+    # note: you can aldo do something like this to ADD ingredients to the bar
+    bar_inventory: BarInventory = runtime.state["bar_inventory"]
+    print("Bar inventory:", bar_inventory)
+
     recipes = load_all_recipes()
     matches = find_recipes(name, recipes)
     

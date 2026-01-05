@@ -235,3 +235,7 @@ class IngredientMatch(BaseModel):
 
 class FinalFlavorProfile(BaseModel):
     tags: List[Flavor] = Field(description="The final list of flavor tags for the cocktail.")
+
+
+class BarInventory(BaseModel):
+    ingredients: List[Ingredient] = Field(default_factory=list, description="List of ingredients currently in the bar")
