@@ -38,10 +38,10 @@ def get_recipe_by_name(name: str, runtime: ToolRuntime) -> str:
     # Check for exact match first (case-insensitive)
     exact_match = next((r for r in matches if r.name.lower() == name.lower()), None)
     if exact_match:
-         return format_recipe_to_string(exact_match)
+         return format_recipe_to_string(exact_match, bar_inventory=bar_inventory)
          
     if len(matches) == 1:
-        return format_recipe_to_string(matches[0])
+        return format_recipe_to_string(matches[0], bar_inventory=bar_inventory)
         
     # Multiple matches found
     options = [f"- {r.name}" for r in matches]

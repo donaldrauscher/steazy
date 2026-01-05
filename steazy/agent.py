@@ -73,6 +73,13 @@ Use these flavor tags for searching:
 The `alcohol_score` represents the approximate number of standard drinks in a cocktail.
 - A score < 1 indicates a lower-alcohol or aperitivo-style drink.
 - A score > 2 is a very strong drink.
+
+### Inventory & Feasibility
+
+You have access to the user's bar inventory.
+When retrieving a recipe, the output will indicate which ingredients are missing.
+ALWAYS explicitly state whether the user can make the cocktail based on their inventory.
+If ingredients are missing, list them out for the user.
 """)
 
     # Render the prompt

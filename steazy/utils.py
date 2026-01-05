@@ -2,7 +2,10 @@ import re
 import yaml
 import glob
 from typing import List, Optional, Set
+
+from jinja2 import Template
 from fuzzywuzzy import process
+
 from steazy.config import RECIPES_DIR, INVENTORY_PATH
 from steazy.models import Recipe, Ingredient, Flavor, BarInventory
 
@@ -246,33 +249,79 @@ def filter_recipes(
         
     return filtered[:limit]
 
-def format_recipe_to_string(recipe: Recipe) -> str:
+RECIPE_TEMPLATE = """
+{% if is_steazy_variation %}*** STEAZY VARIATION ***
+{% endif %}
+**{{ recipe.name }}**
+{% if flavor_strs %}*Flavor Profile: {{ flavor_strs|join(', ') }}*
+{% endif %}
+{% if missing_count is not none %}
+{% if missing_count == 0 %}✅ You have all ingredients!
+{% else %}❌ Missing {{ missing_count }} ingredient(s)
+{% endif %}
+{% endif %}
+**Ingredients:**
+{% for item in ingredients_display %}
+- {{ item.quantity }}{{ item.unit }} {{ item.name }} {% if item.missing %}(MISSING){% endif %}
+{% endfor %}
+
+**Preparation:**
+{{ recipe.prep }}
+""".strip()
+
+def format_recipe_to_string(recipe: Recipe, bar_inventory: Optional[BarInventory] = None) -> str:
     """Formats a recipe into a readable string for the user."""
-    lines = []
     
-    # Check for Steazy variation
-    if recipe.tags and "steazy" in [t.lower() for t in recipe.tags]:
-        lines.append("*** STEAZY VARIATION ***\n")
+    # 1. Determine availability of ingredients if inventory is provided
+    missing_count = 0
+    ingredients_display = []
     
-    lines.append(f"**{recipe.name}**")
-    
-    if recipe.flavors:
-        # Flavor is a str Enum, so this works, but let's be safe and access .value if needed
-        # Since Flavor(str, Enum), iter gives members which behave like strings.
-        flavor_strs = [f.value if hasattr(f, 'value') else str(f) for f in recipe.flavors]
-        lines.append(f"*Flavor Profile: {', '.join(flavor_strs)}*")
-    
-    lines.append("\n**Ingredients:**")
+    inventory_set = set()
+    if bar_inventory:
+        inventory_set = {i for i in bar_inventory.ingredients}
+
     for ing in recipe.ingredients:
+        is_missing = False
+        if bar_inventory:
+            # Check if canonical matches overlap with inventory
+            matches = set(ing.ingredient_matches) if ing.ingredient_matches else set()
+            # If no matches defined, we can't verify, assume missing? 
+            # Or if it's a garnish/twist/etc maybe we don't track it. 
+            # For now, if we have matches, check them.
+            if matches:
+                if not matches.intersection(inventory_set):
+                    is_missing = True
+                    if not ing.optional:
+                        missing_count += 1
+        
         quantity = ing.quantity if ing.quantity else ""
         unit = f" {ing.unit}" if ing.unit else ""
-        # Use ingredient for display
-        lines.append(f"- {quantity}{unit} {ing.ingredient}")
         
-    lines.append("\n**Preparation:**")
-    lines.append(recipe.prep)
-    
-    return "\n".join(lines)
+        ingredients_display.append({
+            "quantity": quantity,
+            "unit": unit,
+            "name": ing.ingredient,
+            "missing": is_missing
+        })
+
+    # 2. Prepare other template variables
+    is_steazy_variation = False
+    if recipe.tags and "steazy" in [t.lower() for t in recipe.tags]:
+        is_steazy_variation = True
+
+    flavor_strs = []
+    if recipe.flavors:
+        flavor_strs = [f.value if hasattr(f, 'value') else str(f) for f in recipe.flavors]
+
+    # 3. Render
+    template = Template(RECIPE_TEMPLATE)
+    return template.render(
+        recipe=recipe,
+        is_steazy_variation=is_steazy_variation,
+        flavor_strs=flavor_strs,
+        ingredients_display=ingredients_display,
+        missing_count=missing_count if bar_inventory else None
+    )
 
 def load_bar_inventory() -> BarInventory:
     """Loads the bar inventory from disk."""
