@@ -203,12 +203,37 @@ def filter_recipes(
     exclude_ingredients: Optional[List[Ingredient]] = None,
     flavor_tags: Optional[List[Flavor]] = None,
     max_alcohol_score: Optional[float] = None,
-    limit: int = 10
+    limit: int = 10,
+    limit_to_bar_ingredients: bool = False,
+    bar_inventory: Optional[BarInventory] = None
 ) -> List[Recipe]:
     """
     Filters recipes using strict Ingredient and Flavor enums.
     """
     filtered = recipes
+    
+    # Filter by available ingredients in bar
+    if limit_to_bar_ingredients and bar_inventory:
+        inventory_set = {i for i in bar_inventory.ingredients}
+        
+        def can_make_recipe(r: Recipe) -> bool:
+            for ing in r.ingredients:
+                if ing.optional:
+                    continue
+                    
+                # If no matches defined, assume we have it (e.g. specialized garnish, ice, etc)
+                if not ing.ingredient_matches:
+                    continue
+                    
+                # Check if ANY of the allowed matches are in our inventory
+                # e.g. Recipe asks for "Whiskey" (matches: Bourbon, Rye). 
+                # If we have Bourbon, we are good.
+                matches = set(ing.ingredient_matches)
+                if not matches.intersection(inventory_set):
+                    return False
+            return True
+
+        filtered = [r for r in filtered if can_make_recipe(r)]
     
     # Filter by included ingredients
     if include_ingredients:

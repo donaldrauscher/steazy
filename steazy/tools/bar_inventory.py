@@ -27,12 +27,14 @@ def add_to_bar(ingredients: List[str], tool_call_id: Annotated[str, InjectedTool
     
     if not new_ingredients:
         return Command(
-            graph=[
-                ToolMessage(
-                    content="All ingredients were already in the inventory.",
-                    tool_call_id=tool_call_id
-                )
-            ]
+            update={
+                "messages": [
+                    ToolMessage(
+                        content="All ingredients were already in the inventory.",
+                        tool_call_id=tool_call_id
+                    )
+                ]
+            }
         )
 
     # Update and save
@@ -46,15 +48,14 @@ def add_to_bar(ingredients: List[str], tool_call_id: Annotated[str, InjectedTool
     return Command(
         update={
             # Update the 'bar_inventory' key in the agent state
-            "bar_inventory": updated_inventory
-        },
-        # The 'graph' argument provides the output for the ToolNode (the ToolMessage)
-        graph=[
-            ToolMessage(
-                content=content,
-                tool_call_id=tool_call_id
-            )
-        ]
+            "bar_inventory": updated_inventory,
+            "messages": [
+                ToolMessage(
+                    content=content,
+                    tool_call_id=tool_call_id
+                )
+            ]
+        }
     )
 
 @tool

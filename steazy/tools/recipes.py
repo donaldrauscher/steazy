@@ -49,11 +49,13 @@ def get_recipe_by_name(name: str, runtime: ToolRuntime) -> str:
 
 @tool
 def search_recipes(
+    runtime: ToolRuntime,
     include_ingredients: Optional[List[str]] = None,
     exclude_ingredients: Optional[List[str]] = None,
     flavor_tags: Optional[List[str]] = None,
     max_alcohol_score: Optional[float] = None,
-    limit: int = 5
+    limit: int = 5,
+    limit_to_bar_ingredients: bool = False
 ) -> str:
     """
     Search for recipes based on structured filters.
@@ -65,10 +67,12 @@ def search_recipes(
         flavor_tags: List of flavor profile tags (e.g. ["bitter", "citrus"]). Recipes must match ALL tags.
         max_alcohol_score: Maximum estimated alcohol score.
         limit: Maximum number of results to return (default 5).
+        limit_to_bar_ingredients: If True, only return recipes that can be made with current bar inventory.
         
     Returns:
         Full details of matching recipes.
     """
+    bar_inventory: BarInventory = runtime.state["bar_inventory"]
     recipes = load_all_recipes()
 
     # Resolve strings to Enums
@@ -82,7 +86,9 @@ def search_recipes(
         exclude_ingredients=resolved_exclude,
         flavor_tags=resolved_flavors,
         max_alcohol_score=max_alcohol_score,
-        limit=limit
+        limit=limit,
+        limit_to_bar_ingredients=limit_to_bar_ingredients,
+        bar_inventory=bar_inventory
     )
     
     if not results:
@@ -91,7 +97,8 @@ def search_recipes(
     output = [f"Found {len(results)} recipes matching your criteria:\n"]
     for r in results:
         # Return full details so the agent doesn't need to call get_recipe_by_name
-        output.append(format_recipe_to_string(r))
+        # Pass inventory so we can see checkmarks/missing ingredients (should be all checkmarks if filtered)
+        output.append(format_recipe_to_string(r, bar_inventory=bar_inventory))
         output.append("-" * 40)
         
     return "\n".join(output)
