@@ -3,6 +3,7 @@ import yaml
 import glob
 from typing import List, Optional, Set
 
+import pandas as pd
 from jinja2 import Template
 from fuzzywuzzy import process
 
@@ -132,6 +133,26 @@ def load_all_recipes() -> List[Recipe]:
         except Exception as e:
             print(f"Error loading recipe {filepath}: {e}")
     return recipes
+
+def load_recipes_dataframe() -> pd.DataFrame:
+    """Loads all recipes into a normalized pandas DataFrame."""
+    recipes = load_all_recipes()
+    data = []
+    for r in recipes:
+        for ing in r.ingredients:
+            data.append({
+                "recipe_name": r.name,
+                "ingredient": ing.ingredient,
+                "quantity": ing.quantity,
+                "unit": ing.unit,
+                "optional": ing.optional,
+                "canonical_matches": [m.value for m in ing.ingredient_matches] if ing.ingredient_matches else []
+            })
+    
+    if not data:
+        return pd.DataFrame(columns=["recipe_name", "ingredient", "quantity", "unit", "optional", "canonical_matches"])
+        
+    return pd.DataFrame(data)
 
 def find_recipes(query: str, recipes: List[Recipe], limit: int = 5) -> List[Recipe]:
     """

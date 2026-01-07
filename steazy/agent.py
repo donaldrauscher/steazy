@@ -11,7 +11,7 @@ from langgraph.checkpoint.memory import MemorySaver
 from langgraph.runtime import Runtime
 
 from steazy.llm import get_llm
-from steazy.tools import get_recipe_by_name, search_recipes, add_to_bar, get_items_in_bar
+from steazy.tools import get_recipe_by_name, search_recipes, add_to_bar, get_items_in_bar, recommend_ingredients
 from steazy.models import Ingredient, Flavor, BarInventory
 from steazy.utils import load_bar_inventory
 
@@ -88,7 +88,7 @@ If ingredients are missing, list them out for the user.
         flavors=Flavor
     )
     
-    tools = [get_recipe_by_name, search_recipes, add_to_bar, get_items_in_bar]
+    tools = [get_recipe_by_name, search_recipes, add_to_bar, get_items_in_bar, recommend_ingredients]
     
     _AGENT = create_agent(
         model=llm,
