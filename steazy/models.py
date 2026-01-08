@@ -239,3 +239,18 @@ class FinalFlavorProfile(BaseModel):
 
 class BarInventory(BaseModel):
     ingredients: List[Ingredient] = Field(default_factory=list, description="List of ingredients currently in the bar")
+
+# --- Remix Models ---
+
+class RemixTargetProfile(BaseModel):
+    flavor_tags: Optional[List[str]] = Field(None, description="Desired flavor profiles (e.g. ['spicy', 'citrus'])")
+    structure_tags: Optional[List[str]] = Field(None, description="Desired structure profiles (e.g. ['spirit_forward'])")
+
+class RemixConstraints(BaseModel):
+    avoid_ingredients: Optional[List[str]] = Field(None, description="Ingredients to avoid")
+    require_ingredients: Optional[List[str]] = Field(None, description="Ingredients to include")
+    max_alcohol_score: Optional[float] = Field(None, description="Maximum alcohol score")
+    bar_inventory: Optional[List[str]] = Field(None, description="Available inventory if strictly enforced")
+
+class RemixedRecipe(Recipe):
+    explanation: str = Field(description="Explanation of why changes were made, detailing substitutions and balance adjustments.")

@@ -22,3 +22,4 @@ def get_llm():
     _LLM = ChatGoogleGenerativeAI(model=LLM_MODEL_NAME, google_api_key=api_key)
     return _LLM
 
+
